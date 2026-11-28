@@ -22,7 +22,7 @@ export function Hero() {
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-white/5 px-4 py-1.5 text-xs font-medium text-gold-300">
             <span className="h-1.5 w-1.5 rounded-full bg-gold-400" />
-            Public Procurement Consultant · Nepal
+            Public Procurement Consultant
           </div>
 
           <h1 className="mt-7 text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.6rem]">

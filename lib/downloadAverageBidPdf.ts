@@ -167,7 +167,7 @@ async function createAverageBidPdfBlob(input: AverageBidPdfInput): Promise<Blob>
     body: [
       ["Total bids received", String(result.totalBids)],
       ["Responsive bids used", String(result.responsiveBids)],
-      ["Excluded as >30% below estimate", String(result.excludedLowBids)],
+      ["Excluded bids", String(result.excludedBids)],
       ["Average of responsive bids", formatNpr(result.average, decimals)],
       ["Winning bidder", clean(result.winner?.name)],
       ["Winning bid", formatNpr(result.winningBid, decimals)],
@@ -267,7 +267,7 @@ async function createAverageBidPdfBlob(input: AverageBidPdfInput): Promise<Blob>
 
   y = lastTableY(y) + 9;
   const note =
-    "This report applies the 30% low-bid rule and the workbook method. If no estimate was entered, the low-bid check was not applied and all entered bids were treated as responsive. Confirm the rule, rounding and tie-break against the bidding document and current Public Procurement Regulations before official use. The award decision rests with the public entity and evaluation committee.";
+    "This report applies the 30% low-bid rule, rejects bids above the engineer's estimate and follows the workbook method. If no estimate was entered, those checks were not applied and all entered bids were treated as responsive. Confirm the rule, rounding and tie-break against the bidding document and current Public Procurement Regulations before official use. The award decision rests with the public entity and evaluation committee.";
   const noteLines = doc.splitTextToSize(note, CONTENT_WIDTH);
   if (y + noteLines.length * 4 > PAGE_HEIGHT - 22) {
     doc.addPage();

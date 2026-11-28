@@ -19,7 +19,7 @@ export type BidderResult = BidderInput & {
 export type AverageBidResult = {
   totalBids: number;
   responsiveBids: number;
-  excludedLowBids: number;
+  excludedBids: number;
   average: number | null;
   winner: BidderResult | null;
   winningBid: number | null;
@@ -55,16 +55,21 @@ export function calculateAverageBid(
     const amountValue = parseAmount(bidder.amount);
     const isLow =
       estimate !== null && amountValue !== null && amountValue < estimate * LOW_BID_LIMIT;
+    const isAboveEstimate =
+      estimate !== null && amountValue !== null && amountValue > estimate;
 
-    const responsive: Responsive = amountValue !== null && !isLow ? "Yes" : "No";
+    const responsive: Responsive =
+      amountValue !== null && !isLow && !isAboveEstimate ? "Yes" : "No";
     const responsiveReason =
       amountValue === null
         ? "No bid entered"
         : estimate === null
-          ? "Estimate not entered — check not applied"
+          ? "Estimate not entered — checks not applied"
           : isLow
             ? "More than 30% below estimate"
-            : "Within 30% of estimate";
+            : isAboveEstimate
+              ? "Above engineer's estimate"
+              : "Within acceptable range";
 
     return {
       ...bidder,
@@ -137,7 +142,7 @@ export function calculateAverageBid(
   return {
     totalBids: validBidders.length,
     responsiveBids: responsiveBidders.length,
-    excludedLowBids: validBidders.filter((bidder) => bidder.responsive === "No").length,
+    excludedBids: validBidders.filter((bidder) => bidder.responsive === "No").length,
     average,
     winner,
     winningBid: winner?.amountValue ?? null,

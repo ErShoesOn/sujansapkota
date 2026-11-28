@@ -24,7 +24,7 @@ const inputClass =
   "w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-navy-900 outline-none transition-colors placeholder:text-muted focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20";
 
 const methodSteps = [
-  "A bid more than 30% below the engineer's estimate is marked No automatically. Those bids are excluded from the average and cannot win; all other entered bids are treated as responsive.",
+  "A bid more than 30% below the engineer's estimate, or any bid above the estimate, is marked No automatically. Those bids are excluded from the average and cannot win; all other entered bids are treated as responsive.",
   "Average = sum of responsive bids divided by the number of responsive bids, rounded to the selected decimal places.",
   "Difference is the absolute gap between each responsive bid and the average, so bids above and below the average count equally.",
   "The winner is the responsive bid with the smallest difference from the average. The result also shows the winning bid as a percentage of the estimate and how far below the estimate it is.",
@@ -329,8 +329,9 @@ export function AverageBidCalculator() {
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">
                 Enter up to {MAX_BIDDERS} bidders. A bid more than 30% below the
-                engineer&apos;s estimate is marked &quot;No&quot; automatically and is
-                excluded from the average and winner selection.
+                engineer&apos;s estimate, or above the estimate, is marked
+                &quot;No&quot; automatically and is excluded from the average and winner
+                selection.
               </p>
             </div>
             <button
@@ -467,8 +468,8 @@ export function AverageBidCalculator() {
                   value={String(result.responsiveBids)}
                 />
                 <ResultItem
-                  label="Excluded as >30% below estimate"
-                  value={String(result.excludedLowBids)}
+                  label="Excluded bids"
+                  value={String(result.excludedBids)}
                 />
                 <ResultItem
                   label="Average of responsive bids"
@@ -525,9 +526,10 @@ export function AverageBidCalculator() {
             <div className="flex items-start gap-3 rounded-xl border border-line bg-cream p-4">
               <Info aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" />
               <p className="text-sm leading-relaxed text-charcoal/85">
-                This calculator applies the 30% low-bid rule and the rest of the workbook
-                method. If no estimate is entered, the 30% check cannot be applied and all
-                entered bids are treated as responsive. Confirm the rule, rounding and
+                This calculator applies the 30% low-bid rule, rejects bids above the
+                engineer&apos;s estimate and follows the rest of the workbook method. If no
+                estimate is entered, the checks cannot be applied and all entered bids are
+                treated as responsive. Confirm the rule, rounding and
                 tie-break against your bidding document and current Public Procurement
                 Regulations before use. The award decision rests with the public entity and
                 evaluation committee.
@@ -556,7 +558,7 @@ export function AverageBidCalculator() {
               ))}
             </ol>
             <p className="mt-6 text-xs leading-relaxed text-muted">
-              The engineer&apos;s estimate is used for the automatic 30% responsiveness check. If it is not entered, the check cannot be applied and all entered bids are treated as responsive. Confirm the rule, rounding and tie-break against your bidding document and current Public Procurement Regulations before official use.
+              The engineer&apos;s estimate is used for the automatic 30% low-bid check and to reject bids above the estimate. If it is not entered, the checks cannot be applied and all entered bids are treated as responsive. Confirm the rule, rounding and tie-break against your bidding document and current Public Procurement Regulations before official use.
             </p>
           </section>
         </div>
