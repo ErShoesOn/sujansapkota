@@ -24,7 +24,7 @@ const inputClass =
   "w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-navy-900 outline-none transition-colors placeholder:text-muted focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20";
 
 const methodSteps = [
-  "A bid more than 30% below the engineer's estimate, or any bid above the estimate, is marked No automatically. Those bids are excluded from the average and cannot win; all other entered bids are treated as responsive.",
+  "Automatic rejection: a bid more than 30% below the engineer's estimate is rejected. A bid amount above the engineer's estimate is also rejected. Rejected bids are marked No, excluded from the average and cannot win; all other entered bids are treated as responsive.",
   "Average = sum of responsive bids divided by the number of responsive bids, rounded to the selected decimal places.",
   "Difference is the absolute gap between each responsive bid and the average, so bids above and below the average count equally.",
   "The winner is the responsive bid with the smallest difference from the average. The result also shows the winning bid as a percentage of the estimate and how far below the estimate it is.",
