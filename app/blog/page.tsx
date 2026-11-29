@@ -6,13 +6,13 @@ import { getAllArticles } from "@/lib/content";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
-  title: "Knowledge Centre | Public Procurement Guides for Nepal",
+  title: "Blog | Public Procurement Guides for Nepal",
   description:
-    "Practical guides for Nepal's public procurement system, e-GP and Bolpatra, tender preparation and contract management.",
-  path: "/knowledge-centre",
+    "Articles, guides and practical notes on public procurement in Nepal — e-GP, Bolpatra, tender preparation and contract management.",
+  path: "/blog",
 });
 
-export default function KnowledgeCentrePage() {
+export default function BlogPage() {
   const articles = getAllArticles().map(({ slug, title, description, category, publishedAt }) => ({
     slug,
     title,
@@ -24,10 +24,10 @@ export default function KnowledgeCentrePage() {
   return (
     <>
       <PageHeader
-        eyebrow="Knowledge Centre"
-        title="Practical procurement knowledge"
-        description="Straightforward guides for contractors working with public tenders in Nepal."
-        breadcrumbs={[{ name: "Knowledge Centre", path: "/knowledge-centre" }]}
+        eyebrow="Articles"
+        title="Blog"
+        description="Articles, guides and practical notes on public procurement in Nepal — e-GP, Bolpatra, tender preparation and contract management."
+        breadcrumbs={[{ name: "Blog", path: "/blog" }]}
       />
 
       <section className="bg-cream py-16 sm:py-20">

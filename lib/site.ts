@@ -61,21 +61,21 @@ export type NavItem = { label: string; href: string };
 
 export const mainNav: NavItem[] = [
   { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Knowledge Centre", href: "/knowledge-centre" },
-  { label: "Average Bid Calculator", href: "/average-bid-calculator" },
+  { label: "Blog", href: "/blog" },
+  { label: "Resources", href: "/resources" },
+  { label: "Tools", href: "/tools" },
   { label: "Contact", href: "/contact" },
 ];
 
 export const footerNav: NavItem[] = [
   { label: "About", href: "/about" },
-  { label: "Services", href: "/services" },
-  { label: "Knowledge Centre", href: "/knowledge-centre" },
-  { label: "Contact", href: "/contact" },
-  { label: "Resources", href: "/knowledge-centre/resources" },
-  { label: "Procurement Training", href: "/services/procurement-training" },
   { label: "Disclaimer", href: "/disclaimer" },
   { label: "Privacy Policy", href: "/privacy" },
+  { label: "Blog", href: "/blog" },
+  { label: "Services", href: "/services" },
+  { label: "Procurement Training", href: "/services/procurement-training" },
+  { label: "Contact", href: "/contact" },
+  { label: "Resources", href: "/resources" },
   { label: "Average Bid Calculator", href: "/average-bid-calculator" },
 ];
 

@@ -14,18 +14,33 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/resources",
-        destination: "/knowledge-centre/resources",
+        source: "/blog/resources",
+        destination: "/resources",
         permanent: true,
       },
       {
         source: "/youtube",
-        destination: "/knowledge-centre",
+        destination: "/blog",
         permanent: true,
       },
       {
         source: "/updates",
-        destination: "/knowledge-centre",
+        destination: "/blog",
+        permanent: true,
+      },
+      {
+        source: "/knowledge-centre/resources",
+        destination: "/resources",
+        permanent: true,
+      },
+      {
+        source: "/knowledge-centre/:slug",
+        destination: "/blog/:slug",
+        permanent: true,
+      },
+      {
+        source: "/knowledge-centre",
+        destination: "/blog",
         permanent: true,
       },
     ];

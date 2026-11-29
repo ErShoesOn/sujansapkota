@@ -15,7 +15,7 @@ export default function NotFound() {
         </h1>
         <p className="mt-4 text-base leading-relaxed text-muted">
           The link may have changed, or the page may not exist. You can return to the
-          homepage or explore the knowledge centre.
+          homepage or explore the blog.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
@@ -26,10 +26,10 @@ export default function NotFound() {
             Back to Home
           </Link>
           <Link
-            href="/knowledge-centre"
+            href="/blog"
             className="inline-flex items-center rounded-full border border-navy-900/20 bg-white px-6 py-3 text-sm font-semibold text-navy-900 hover:border-gold-500"
           >
-            Knowledge Centre
+            Blog
           </Link>
         </div>
       </Container>

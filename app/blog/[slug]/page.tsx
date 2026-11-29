@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return createMetadata({
     title: `${article.title} | Er Sujan Sapkota`,
     description: article.description,
-    path: `/knowledge-centre/${article.slug}`,
+    path: `/blog/${article.slug}`,
     type: "article",
     publishedTime: article.publishedAt,
     modifiedTime: article.updatedAt ?? undefined,
@@ -54,8 +54,8 @@ export default async function ArticlePage({ params }: Props) {
         value={[
           articleSchema(article),
           breadcrumbSchema([
-            { name: "Knowledge Centre", path: "/knowledge-centre" },
-            { name: article.title, path: `/knowledge-centre/${article.slug}` },
+            { name: "Blog", path: "/blog" },
+            { name: article.title, path: `/blog/${article.slug}` },
           ]),
         ]}
       />
@@ -65,8 +65,8 @@ export default async function ArticlePage({ params }: Props) {
         title={article.title}
         description={article.description}
         breadcrumbs={[
-          { name: "Knowledge Centre", path: "/knowledge-centre" },
-          { name: article.title, path: `/knowledge-centre/${article.slug}` },
+          { name: "Blog", path: "/blog" },
+          { name: article.title, path: `/blog/${article.slug}` },
         ]}
       >
         <div className="mt-7 flex flex-wrap gap-x-7 gap-y-2 text-xs text-muted">

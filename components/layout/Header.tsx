@@ -79,8 +79,16 @@ export function Header() {
     };
   }, [open]);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const activeHref = mainNav
+    .map((item) => item.href)
+    .filter((href) =>
+      href === "/"
+        ? pathname === "/"
+        : pathname === href || pathname.startsWith(`${href}/`),
+    )
+    .sort((a, b) => b.length - a.length)[0];
+
+  const isActive = (href: string) => activeHref === href;
 
   function handleToggle() {
     if (open) {
@@ -104,22 +112,25 @@ export function Header() {
         </Link>
 
         <nav aria-label="Main navigation" className="hidden items-center gap-4 xl:flex">
-          {mainNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              className={cn(
-                "relative rounded-sm py-2 text-[13px] font-medium transition-colors hover:text-navy-900",
-                isActive(item.href) ? "text-navy-900" : "text-muted",
-              )}
-            >
-              {item.label}
-              {isActive(item.href) && (
-                <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-gold-500" />
-              )}
-            </Link>
-          ))}
+          {mainNav.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative rounded-sm py-2 text-[13px] font-medium transition-colors hover:text-navy-900",
+                  active ? "text-navy-900" : "text-muted",
+                )}
+              >
+                {item.label}
+                {active && (
+                  <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-gold-500" />
+                )}
+              </Link>
+            );
+          })}
         </nav>
 
         <button

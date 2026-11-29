@@ -28,7 +28,7 @@ export function ArticleCard({
       </div>
 
       <Heading className="mt-5 text-lg font-bold leading-snug tracking-tight">
-        <Link href={`/knowledge-centre/${article.slug}`} className="rounded-sm">
+        <Link href={`/blog/${article.slug}`} className="rounded-sm">
           {article.title}
         </Link>
       </Heading>

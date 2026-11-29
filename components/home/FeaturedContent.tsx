@@ -13,12 +13,12 @@ export function FeaturedArticles() {
       <Container>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
-            eyebrow="Knowledge Centre"
+            eyebrow="Blog"
             title="Practical guides for contractors"
             description="Original, straightforward explanations of procurement procedures, documents and terminology."
           />
-          <Button href="/knowledge-centre" variant="secondary">
-            Visit Knowledge Centre
+          <Button href="/blog" variant="secondary">
+            Visit Blog
           </Button>
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-3">

@@ -19,8 +19,6 @@ const facts = [
   ["Additional titles", "Tendering Specialist, Procurement Trainer"],
   ["Experience", "10+ years"],
   ["Qualification", "MBA (Project Management), Bachelor in Engineering"],
-  ["BE", "Advanced College of Engineering and Management (TU/IOE), 2010–14"],
-  ["MBA", "Phoenix College of Management, Fall 2021"],
   ["Primary expertise", "Public Procurement"],
   ["Geographic focus", "Nepal"],
 ];
@@ -90,12 +88,6 @@ export default function AboutPage() {
                 accumulated knowledge and helping clients understand complicated
                 procurement procedures. The aim is not to impress with terminology,
                 but to make the process understandable and manageable.
-              </p>
-              <p>
-                The website combines three identities: a personal professional brand,
-                independent procurement guidance, and a knowledge platform where
-                practical guides, updates and tutorials can be shared with contractors
-                across Nepal.
               </p>
             </div>
             <blockquote className="mt-9 border-l-2 border-gold-500 pl-6">

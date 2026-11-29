@@ -96,7 +96,7 @@ export function articleSchema(article: {
   author: string;
   imageAlt?: string | null;
 }) {
-  const url = absolute(`/knowledge-centre/${article.slug}`);
+  const url = absolute(`/blog/${article.slug}`);
   return {
     "@context": "https://schema.org",
     "@type": "Article",

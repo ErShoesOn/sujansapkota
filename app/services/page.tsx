@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqSchema } from "@/lib/schema";
 import { services } from "@/lib/services";
@@ -84,34 +83,6 @@ export default function ServicesPage() {
               </Link>
             ))}
           </div>
-        </Container>
-      </section>
-
-      <section className="bg-white py-16 sm:py-20">
-        <Container className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <SectionHeading
-            eyebrow="How engagements work"
-            title="A clear, practical way forward"
-            description="Every assignment starts with understanding your actual situation before suggesting a course of action."
-          />
-          <ol className="space-y-5">
-            {[
-              ["Tell me the context", "Share the tender, contract or question and the deadline you are working with."],
-              ["Agree the scope", "We confirm what support is useful and realistic for that situation."],
-              ["Work through it", "We review documents, explain requirements and prepare the needed information."],
-              ["Review and next steps", "You receive a clear summary and practical next actions."],
-            ].map(([title, text], index) => (
-              <li key={title} className="flex gap-4">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy-900 text-xs font-bold text-gold-400">
-                  {index + 1}
-                </span>
-                <div>
-                  <p className="font-semibold text-navy-900">{title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
         </Container>
       </section>
     </>
