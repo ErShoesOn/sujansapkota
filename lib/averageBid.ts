@@ -43,6 +43,19 @@ function round(value: number, decimals: number): number {
   return Math.round(value * factor) / factor;
 }
 
+function disqualificationResult(reason: string): string {
+  if (reason === "Above engineer's estimate") {
+    return "Disqualified (Bid Price is above Engineers Estimate)";
+  }
+  if (reason === "More than 30% below estimate") {
+    return "Disqualified (More than 30% below estimate)";
+  }
+  if (reason === "No bid entered") {
+    return "Disqualified (No bid entered)";
+  }
+  return "Disqualified (non-responsive)";
+}
+
 export function calculateAverageBid(
   bidders: BidderInput[],
   estimateInput: string,
@@ -105,11 +118,9 @@ export function calculateAverageBid(
       difference,
       rank: null,
       result:
-        amount === null
-          ? ""
-          : bidder.responsive === "No"
-            ? "Disqualified (non-responsive)"
-            : "",
+        bidder.responsive === "No"
+          ? disqualificationResult(bidder.responsiveReason)
+          : "",
       percentOfEstimate:
         amount !== null && estimate !== null ? amount / estimate : null,
     };

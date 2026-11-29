@@ -49,7 +49,7 @@ export function Hero() {
 
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-float">
           <Image
-            src="/images/hero-person.jpg"
+            src="/images/hero-person.png"
             alt="Er Sujan Sapkota"
             fill
             sizes="(min-width: 1024px) 40vw, 100vw"

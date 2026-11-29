@@ -242,14 +242,14 @@ async function createAverageBidPdfBlob(input: AverageBidPdfInput): Promise<Blob>
     styles: { lineColor: BORDER, cellPadding: 1.8 },
     alternateRowStyles: { fillColor: LIGHT },
     columnStyles: {
-      0: { cellWidth: 10, halign: "center" },
-      1: { cellWidth: 25 },
-      2: { cellWidth: 31, halign: "right" },
+      0: { cellWidth: 9, halign: "center" },
+      1: { cellWidth: 23 },
+      2: { cellWidth: 27, halign: "right" },
       3: { cellWidth: 18, halign: "center", fontStyle: "bold" },
-      4: { cellWidth: 31, halign: "right" },
+      4: { cellWidth: 25, halign: "right" },
       5: { cellWidth: 12, halign: "center" },
-      6: { cellWidth: 34, fontStyle: "bold" },
-      7: { cellWidth: 13, halign: "right" },
+      6: { cellWidth: 48, fontStyle: "bold" },
+      7: { cellWidth: 12, halign: "right" },
     },
     didParseCell: (data) => {
       if (data.section !== "body") return;
