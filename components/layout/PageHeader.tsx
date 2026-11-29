@@ -17,7 +17,7 @@ export function PageHeader({
   children?: ReactNode;
 }) {
   return (
-    <section className="border-b border-line bg-white">
+    <section className="border-b border-line bg-surface">
       <Container className="py-12 sm:py-16">
         <Breadcrumbs items={breadcrumbs} />
         <p className="eyebrow">{eyebrow}</p>

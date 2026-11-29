@@ -21,7 +21,7 @@ export default function PrivacyPage() {
       />
       <section className="bg-cream py-14 sm:py-16">
         <Container className="max-w-4xl">
-          <div className="space-y-8 rounded-2xl border border-line bg-white p-7 text-sm leading-relaxed text-charcoal/85 shadow-soft sm:p-10 sm:text-base">
+          <div className="space-y-8 rounded-2xl border border-line bg-surface p-7 text-sm leading-relaxed text-charcoal/85 shadow-soft sm:p-10 sm:text-base">
             <section>
               <h2 className="text-lg font-bold">Information you provide</h2>
               <p className="mt-2">

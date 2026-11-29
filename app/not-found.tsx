@@ -27,7 +27,7 @@ export default function NotFound() {
           </Link>
           <Link
             href="/blog"
-            className="inline-flex items-center rounded-full border border-navy-900/20 bg-white px-6 py-3 text-sm font-semibold text-navy-900 hover:border-gold-500"
+            className="inline-flex items-center rounded-full border border-line bg-surface px-6 py-3 text-sm font-semibold text-ink hover:border-gold-500"
           >
             Blog
           </Link>

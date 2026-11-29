@@ -7,7 +7,7 @@ import { services } from "@/lib/services";
 
 export function ServicesPreview() {
   return (
-    <section className="bg-white py-20 sm:py-24">
+    <section className="bg-surface py-20 sm:py-24">
       <Container>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading
@@ -25,7 +25,7 @@ export function ServicesPreview() {
             <Link
               key={service.slug}
               href={`/services/${service.slug}`}
-              className="group flex h-full flex-col rounded-xl border border-line bg-cream p-6 transition-all duration-200 hover:-translate-y-1 hover:border-gold-400/60 hover:bg-white hover:shadow-card"
+              className="group flex h-full flex-col rounded-xl border border-line bg-cream p-6 transition-all duration-200 hover:-translate-y-1 hover:border-gold-400/60 hover:bg-surface hover:shadow-card"
             >
               <div className="flex items-start justify-between gap-4">
                 <span className="font-display text-2xl font-semibold text-gold-600">
@@ -50,7 +50,7 @@ export function ServicesPreview() {
               </ul>
             </Link>
           ))}
-          <div className="flex flex-col justify-center rounded-xl border border-dashed border-navy-900/20 bg-navy-900 p-7 text-white">
+          <div className="flex flex-col justify-center rounded-xl border border-dashed border-line bg-navy-900 p-7 text-white">
             <p className="eyebrow text-gold-300">Not sure where to start?</p>
             <p className="mt-3 font-display text-2xl leading-snug">
               Describe your situation and get pointed in the right direction.

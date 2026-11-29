@@ -9,12 +9,12 @@ const styles: Record<Variant, string> = {
   primary:
     "bg-navy-900 text-white hover:bg-navy-800 border border-navy-900 shadow-soft",
   secondary:
-    "border border-navy-900/20 bg-white text-navy-900 hover:border-gold-500 hover:bg-white",
+    "border border-line bg-surface text-ink hover:border-gold-500 hover:bg-surface",
   light:
     "border border-white/25 bg-white/10 text-white hover:bg-white/20 backdrop-blur-sm",
   gold: "border border-gold-500 bg-gold-500 text-navy-950 hover:bg-gold-400",
   ghost:
-    "border border-transparent text-navy-900 hover:text-gold-600 px-0",
+    "border border-transparent text-ink hover:text-gold-600 px-0",
   lightGhost:
     "border border-white/25 bg-transparent text-white hover:bg-white/10",
 };

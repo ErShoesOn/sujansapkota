@@ -21,7 +21,7 @@ type Row = BidderInput & { id: number };
 const MAX_BIDDERS = 50;
 
 const inputClass =
-  "w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-navy-900 outline-none transition-colors placeholder:text-muted focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20";
+  "w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20";
 
 const methodSteps = [
   "Automatic rejection: a bid more than 30% below the engineer's estimate is rejected. A bid amount above the engineer's estimate is also rejected. Rejected bids are marked No, excluded from the average and cannot win; all other entered bids are treated as responsive.",
@@ -239,8 +239,8 @@ export function AverageBidCalculator() {
   return (
     <>
       <Container>
-        <section className="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8">
-          <h2 className="text-xl font-bold tracking-tight text-navy-900">
+        <section className="rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
+          <h2 className="text-xl font-bold tracking-tight text-ink">
             Tender details
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -250,7 +250,7 @@ export function AverageBidCalculator() {
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.1em] text-navy-900">
+              <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.1em] text-ink">
                 Office name
               </span>
               <input
@@ -262,7 +262,7 @@ export function AverageBidCalculator() {
               />
             </label>
             <label className="block">
-              <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.1em] text-navy-900">
+              <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.1em] text-ink">
                 Project / package name
               </span>
               <input
@@ -274,7 +274,7 @@ export function AverageBidCalculator() {
               />
             </label>
             <label className="block">
-              <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.1em] text-navy-900">
+              <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.1em] text-ink">
                 IFB / tender no.
               </span>
               <input
@@ -286,7 +286,7 @@ export function AverageBidCalculator() {
               />
             </label>
             <label className="block">
-              <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.1em] text-navy-900">
+              <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.1em] text-ink">
                 Engineer&apos;s estimate (NPR)
               </span>
               <input
@@ -306,7 +306,7 @@ export function AverageBidCalculator() {
             <button
               type="button"
               onClick={loadExample}
-              className="inline-flex items-center gap-2 rounded-full border border-navy-900/20 bg-white px-5 py-2.5 text-sm font-semibold text-navy-900 transition-colors hover:border-gold-500"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-gold-500"
             >
               <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Load workbook example
@@ -314,17 +314,17 @@ export function AverageBidCalculator() {
             <button
               type="button"
               onClick={clearBids}
-              className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-muted transition-colors hover:border-gold-500 hover:text-navy-900"
+              className="inline-flex items-center gap-2 rounded-full border border-line px-5 py-2.5 text-sm font-semibold text-muted transition-colors hover:border-gold-500 hover:text-ink"
             >
               Clear bids
             </button>
           </div>
         </section>
 
-        <section className="mt-10 rounded-2xl border border-line bg-white p-6 shadow-soft sm:p-8">
+        <section className="mt-10 rounded-2xl border border-line bg-surface p-6 shadow-soft sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-xl font-bold tracking-tight text-navy-900">
+              <h2 className="text-xl font-bold tracking-tight text-ink">
                 Bidder entries
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -397,7 +397,7 @@ export function AverageBidCalculator() {
                         <span
                           className={cn(
                             "font-semibold",
-                            calc.responsive === "Yes" ? "text-navy-900" : "text-muted",
+                            calc.responsive === "Yes" ? "text-ink" : "text-muted",
                           )}
                         >
                           {calc.responsive}
@@ -406,10 +406,10 @@ export function AverageBidCalculator() {
                           {calc.responsiveReason}
                         </span>
                       </td>
-                      <td className="px-3 py-2 font-medium text-navy-900">
+                      <td className="px-3 py-2 font-medium text-ink">
                         {formatNpr(calc.difference, decimalsNumber)}
                       </td>
-                      <td className="px-3 py-2 text-navy-900">{calc.rank ?? "—"}</td>
+                      <td className="px-3 py-2 text-ink">{calc.rank ?? "—"}</td>
                       <td
                         className={cn(
                           "px-3 py-2 font-semibold",
@@ -537,9 +537,9 @@ export function AverageBidCalculator() {
             </div>
           </div>
 
-          <section className="rounded-2xl border border-line bg-white p-6 shadow-soft sm:p-8">
+          <section className="rounded-2xl border border-line bg-surface p-6 shadow-soft sm:p-8">
             <p className="eyebrow">Method &amp; assumptions</p>
-            <h2 className="mt-2 text-xl font-bold tracking-tight text-navy-900 sm:text-2xl">
+            <h2 className="mt-2 text-xl font-bold tracking-tight text-ink sm:text-2xl">
               How this calculation works
             </h2>
             <ol className="mt-6 space-y-4">
@@ -579,13 +579,13 @@ export function AverageBidCalculator() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="pdf-preview-title"
-            className="relative flex h-full max-h-[920px] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-white shadow-float"
+            className="relative flex h-full max-h-[920px] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-float"
           >
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line px-5 py-4 sm:px-7">
               <div>
                 <h3
                   id="pdf-preview-title"
-                  className="text-lg font-bold tracking-tight text-navy-900"
+                  className="text-lg font-bold tracking-tight text-ink"
                 >
                   Average bid result
                 </h3>
@@ -607,7 +607,7 @@ export function AverageBidCalculator() {
                   type="button"
                   onClick={() => setPdfView(null)}
                   aria-label="Close PDF preview"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-gold-500 hover:text-navy-900"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-gold-500 hover:text-ink"
                 >
                   <X aria-hidden="true" className="h-4 w-4" />
                 </button>

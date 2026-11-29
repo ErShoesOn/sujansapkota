@@ -102,7 +102,7 @@ export default function ToolsPage() {
               );
 
               const baseClass =
-                "flex h-full flex-col rounded-2xl border border-line bg-white p-7 shadow-soft";
+                "flex h-full flex-col rounded-2xl border border-line bg-surface p-7 shadow-soft";
 
               if (!tool.href) {
                 return (

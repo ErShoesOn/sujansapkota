@@ -52,7 +52,7 @@ export default function ServicesPage() {
                 key={service.slug}
                 id={service.slug}
                 href={`/services/${service.slug}`}
-                className="group flex h-full flex-col rounded-2xl border border-line bg-white p-7 shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-gold-400/60 hover:shadow-card"
+                className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-7 shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-gold-400/60 hover:shadow-card"
               >
                 <div className="flex items-start justify-between gap-4">
                   <span className="font-display text-3xl font-semibold text-gold-600">

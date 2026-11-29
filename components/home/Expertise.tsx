@@ -56,7 +56,7 @@ export function Expertise() {
           {areas.map(({ icon: Icon, title, text }) => (
             <div
               key={title}
-              className="group rounded-xl border border-line bg-white p-6 shadow-soft transition-all duration-200 hover:border-gold-400/60 hover:shadow-card"
+              className="group rounded-xl border border-line bg-surface p-6 shadow-soft transition-all duration-200 hover:border-gold-400/60 hover:shadow-card"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy-900 text-gold-400">
                 <Icon aria-hidden="true" className="h-5 w-5" />

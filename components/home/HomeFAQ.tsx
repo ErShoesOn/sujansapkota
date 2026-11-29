@@ -5,7 +5,7 @@ import { homeFaqs } from "@/lib/faqs";
 
 export function HomeFAQ() {
   return (
-    <section className="bg-white py-20 sm:py-24">
+    <section className="bg-surface py-20 sm:py-24">
       <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <SectionHeading
           eyebrow="Common questions"

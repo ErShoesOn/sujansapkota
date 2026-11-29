@@ -97,7 +97,7 @@ export default function ContactPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-surface py-16 sm:py-20">
         <Container className="max-w-6xl">
           <div className="grid gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:items-start lg:gap-16">
             <div>
@@ -149,7 +149,7 @@ export default function ContactPage() {
                     <a
                       key={label}
                       href={href}
-                      className="flex items-start gap-4 rounded-xl border border-line bg-white p-4 transition-colors hover:border-gold-500"
+                      className="flex items-start gap-4 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-gold-500"
                     >
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-navy-900 text-gold-400">
                         <Icon aria-hidden="true" className="h-5 w-5" />
@@ -158,7 +158,7 @@ export default function ContactPage() {
                         <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-gold-600">
                           {label}
                         </span>
-                        <span className="mt-1 block break-words text-sm font-semibold text-navy-900">
+                        <span className="mt-1 block break-words text-sm font-semibold text-ink">
                           {value}
                         </span>
                       </span>
@@ -167,13 +167,13 @@ export default function ContactPage() {
                 </div>
 
                 <div className="mt-6 border-t border-line pt-6">
-                  <h3 className="text-sm font-bold text-navy-900">Follow us</h3>
+                  <h3 className="text-sm font-bold text-ink">Follow us</h3>
                   <div className="mt-3 flex flex-wrap gap-3">
                     <a
                       href={facebookUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy-900 transition-colors hover:border-gold-500"
+                      className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-gold-500"
                     >
                       <FacebookIcon className="h-4 w-4" />
                       Facebook
@@ -183,7 +183,7 @@ export default function ContactPage() {
                       href={tiktokUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy-900 transition-colors hover:border-gold-500"
+                      className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-gold-500"
                     >
                       <TikTokIcon className="h-4 w-4" />
                       TikTok
@@ -193,7 +193,7 @@ export default function ContactPage() {
                       href={youtubeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-navy-900 transition-colors hover:border-gold-500"
+                      className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-gold-500"
                     >
                       <YouTubeIcon className="h-4 w-4" />
                       YouTube

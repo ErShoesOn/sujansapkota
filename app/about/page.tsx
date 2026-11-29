@@ -92,13 +92,13 @@ export default function AboutPage() {
             </div>
             <blockquote className="mt-9 border-l-2 border-gold-500 pl-6">
               <Quote aria-hidden="true" className="h-6 w-6 text-gold-500" />
-              <p className="mt-3 font-display text-xl italic leading-snug text-navy-900 sm:text-2xl">
+              <p className="mt-3 font-display text-xl italic leading-snug text-ink sm:text-2xl">
                 Practical Knowledge Through Real-World Work.
               </p>
             </blockquote>
           </div>
 
-          <div className="rounded-2xl border border-line bg-white p-7 shadow-card sm:p-9">
+          <div className="rounded-2xl border border-line bg-surface p-7 shadow-card sm:p-9">
             <p className="eyebrow">Professional snapshot</p>
             <dl className="mt-6 divide-y divide-line">
               {facts.map(([label, value]) => (
@@ -106,7 +106,7 @@ export default function AboutPage() {
                   <dt className="text-xs font-medium uppercase tracking-[0.1em] text-muted">
                     {label}
                   </dt>
-                  <dd className="text-sm font-semibold text-navy-900 sm:text-base">{value}</dd>
+                  <dd className="text-sm font-semibold text-ink sm:text-base">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -114,7 +114,7 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-surface py-16 sm:py-20">
         <Container>
           <SectionHeading
             eyebrow="Areas of specialization"

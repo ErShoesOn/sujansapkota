@@ -23,7 +23,7 @@ export function Breadcrumbs({
             href="/"
             className={cn(
               "inline-flex items-center gap-1.5 rounded-sm transition-colors",
-              light ? "hover:text-white" : "hover:text-navy-900",
+              light ? "hover:text-white" : "hover:text-ink",
             )}
           >
             <Home aria-hidden="true" className="h-3.5 w-3.5" />
@@ -37,7 +37,7 @@ export function Breadcrumbs({
               href={item.path}
               className={cn(
                 "rounded-sm transition-colors",
-                light ? "hover:text-white" : "hover:text-navy-900",
+                light ? "hover:text-white" : "hover:text-ink",
               )}
               aria-current={item === items[items.length - 1] ? "page" : undefined}
             >

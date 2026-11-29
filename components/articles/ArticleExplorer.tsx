@@ -38,7 +38,7 @@ export function ArticleExplorer({
               "rounded-full border px-4 py-2 text-xs font-semibold transition-colors sm:text-sm",
               category === item
                 ? "border-navy-900 bg-navy-900 text-white"
-                : "border-line bg-white text-muted hover:border-gold-500 hover:text-navy-900",
+                : "border-line bg-surface text-muted hover:border-gold-500 hover:text-ink",
             )}
           >
             {item}

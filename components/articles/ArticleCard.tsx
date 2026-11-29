@@ -16,9 +16,9 @@ export function ArticleCard({
   headingLevel?: "h2" | "h3";
 }) {
   return (
-    <article className="group flex h-full flex-col rounded-xl border border-line bg-white p-6 shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-gold-400/60 hover:shadow-card">
+    <article className="group flex h-full flex-col rounded-xl border border-line bg-surface p-6 shadow-soft transition-all duration-200 hover:-translate-y-1 hover:border-gold-400/60 hover:shadow-card">
       <div className="flex items-center justify-between gap-3">
-        <span className="rounded-full bg-navy-900/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-navy-700">
+        <span className="rounded-full bg-navy-900/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-soft">
           {article.category}
         </span>
         <ArrowUpRight

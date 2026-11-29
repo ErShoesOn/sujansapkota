@@ -123,7 +123,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               <h2 className="text-xl font-bold tracking-tight">Scope of assistance</h2>
               <ul className="mt-5 grid gap-3 sm:grid-cols-2">
                 {service.scope.map((item) => (
-                  <li key={item} className="flex gap-2.5 rounded-lg border border-line bg-white px-4 py-3 text-sm text-charcoal/85">
+                  <li key={item} className="flex gap-2.5 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-charcoal/85">
                     <CheckCircle2 aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
                     {item}
                   </li>
@@ -133,7 +133,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           </div>
 
           <div className="space-y-6">
-            <div className="rounded-xl border border-line bg-white p-7 shadow-soft">
+            <div className="rounded-xl border border-line bg-surface p-7 shadow-soft">
               <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-navy-900 text-gold-400">
                 <CircleAlert aria-hidden="true" className="h-5 w-5" />
               </span>
@@ -148,7 +148,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               </ul>
             </div>
 
-            <div className="rounded-xl border border-line bg-white p-7 shadow-soft">
+            <div className="rounded-xl border border-line bg-surface p-7 shadow-soft">
               <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-navy-900 text-gold-400">
                 <Users aria-hidden="true" className="h-5 w-5" />
               </span>
@@ -166,7 +166,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         </Container>
       </section>
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-surface py-16 sm:py-20">
         <Container>
           <SectionHeading
             eyebrow="Process"
@@ -198,7 +198,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               />
               <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {trainingTopics.map((topic, index) => (
-                  <div key={topic.title} className="flex gap-4 rounded-xl border border-line bg-white p-6 shadow-soft">
+                  <div key={topic.title} className="flex gap-4 rounded-xl border border-line bg-surface p-6 shadow-soft">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-navy-900 font-display text-sm font-semibold text-gold-400">
                       {String(index + 1).padStart(2, "0")}
                     </span>
@@ -212,7 +212,7 @@ export default async function ServiceDetailPage({ params }: Props) {
             </Container>
           </section>
 
-          <section className="bg-white py-16 sm:py-20">
+          <section className="bg-surface py-16 sm:py-20">
             <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
               <div className="flex gap-4">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-navy-900 text-gold-400">
@@ -260,11 +260,11 @@ export default async function ServiceDetailPage({ params }: Props) {
         </Container>
       </section>
 
-      <section className="bg-white py-14">
+      <section className="bg-surface py-14">
         <Container>
           <div className="flex flex-wrap items-center justify-between gap-4">
             <h2 className="text-lg font-bold tracking-tight">Explore other services</h2>
-            <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-700 hover:text-gold-600">
+            <Link href="/services" className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft hover:text-gold-600">
               All services <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>
@@ -276,9 +276,9 @@ export default async function ServiceDetailPage({ params }: Props) {
                 className="group rounded-xl border border-line p-5 transition-colors hover:border-gold-400"
               >
                 <Target aria-hidden="true" className="h-5 w-5 text-gold-600" />
-                <p className="mt-3 font-semibold text-navy-900">{item.shortTitle}</p>
+                <p className="mt-3 font-semibold text-ink">{item.shortTitle}</p>
                 <p className="mt-1.5 text-xs leading-relaxed text-muted">{item.summary}</p>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-navy-700 group-hover:text-gold-600">
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-ink-soft group-hover:text-gold-600">
                   Learn more <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
                 </span>
               </Link>

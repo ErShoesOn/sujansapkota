@@ -89,7 +89,7 @@ export default async function ArticlePage({ params }: Props) {
 
       <section className="bg-cream py-14 sm:py-16">
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-14">
-          <article className="prose-content rounded-2xl border border-line bg-white p-7 shadow-soft sm:p-10">
+          <article className="prose-content rounded-2xl border border-line bg-surface p-7 shadow-soft sm:p-10">
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{article.content}</ReactMarkdown>
 
             {article.references.length > 0 && (
@@ -122,9 +122,9 @@ export default async function ArticlePage({ params }: Props) {
           </article>
 
           <aside className="space-y-6">
-            <div className="rounded-xl border border-line bg-white p-6 shadow-soft">
+            <div className="rounded-xl border border-line bg-surface p-6 shadow-soft">
               <p className="eyebrow">About the author</p>
-              <p className="mt-4 text-sm font-bold text-navy-900">{article.author}</p>
+              <p className="mt-4 text-sm font-bold text-ink">{article.author}</p>
               <p className="mt-1 text-xs text-muted">{site.role}</p>
               <p className="mt-3 text-xs leading-relaxed text-muted">
                 {site.role} with 10+ years of experience helping contractors and
@@ -132,7 +132,7 @@ export default async function ArticlePage({ params }: Props) {
               </p>
               <Link
                 href="/about"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-navy-700 hover:text-gold-600"
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-ink-soft hover:text-gold-600"
               >
                 Full profile <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
               </Link>
@@ -155,7 +155,7 @@ export default async function ArticlePage({ params }: Props) {
       </section>
 
       {related.length > 0 && (
-        <section className="bg-white py-14">
+        <section className="bg-surface py-14">
           <Container>
             <h2 className="text-2xl font-bold tracking-tight">Related guides</h2>
             <div className="mt-7 grid gap-5 md:grid-cols-3">

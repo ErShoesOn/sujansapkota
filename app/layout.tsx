@@ -38,10 +38,25 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a1c33",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#0a1c33" },
+    { media: "(prefers-color-scheme: dark)", color: "#061323" },
+  ],
 };
 
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
+
+const themeInitScript = `
+(function () {
+  try {
+    var stored = localStorage.getItem('theme');
+    var dark = stored
+      ? stored === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+  } catch (error) {}
+})();
+`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -49,7 +64,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-scroll-behavior="smooth"
       className={`${bodyFont.variable} ${headingFont.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <JsonLd value={[personSchema(), webSiteSchema()]} />
         <a

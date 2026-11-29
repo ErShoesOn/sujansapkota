@@ -39,7 +39,7 @@ export default function BlogPage() {
               ))}
             </div>
           ) : (
-            <p className="rounded-xl border border-line bg-white p-8 text-sm text-muted">
+            <p className="rounded-xl border border-line bg-surface p-8 text-sm text-muted">
               Articles are being prepared. Please check back soon.
             </p>
           )}

@@ -12,7 +12,7 @@ const points = [
 
 export function Introduction() {
   return (
-    <section className="bg-white py-20 sm:py-24">
+    <section className="bg-surface py-20 sm:py-24">
       <Container className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-20">
         <div>
           <SectionHeading
@@ -20,7 +20,7 @@ export function Introduction() {
             title={
               <>
                 Experience Beyond Theory.{" "}
-                <span className="font-display font-medium italic text-navy-700">
+                <span className="font-display font-medium italic text-ink-soft">
                   Practical Knowledge Through Real-World Work.
                 </span>
               </>

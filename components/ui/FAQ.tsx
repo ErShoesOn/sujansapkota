@@ -25,7 +25,7 @@ export function FAQ({ items, className }: { items: FAQItem[]; className?: string
                 aria-expanded={expanded}
                 aria-controls={panelId}
                 onClick={() => setOpen(expanded ? null : index)}
-                className="flex w-full items-center justify-between gap-6 py-5 text-left text-base font-semibold text-navy-900 transition-colors hover:text-navy-700 sm:text-lg"
+                className="flex w-full items-center justify-between gap-6 py-5 text-left text-base font-semibold text-ink transition-colors hover:text-ink-soft sm:text-lg"
               >
                 <span>{item.question}</span>
                 <Plus

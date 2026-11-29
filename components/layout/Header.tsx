@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronRight, Menu, X } from "lucide-react";
 import { mainNav } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
+import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -98,7 +99,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-line bg-surface/95 backdrop-blur-md">
       <Container className="flex h-[72px] items-center justify-between gap-4 sm:gap-6">
         <Link
           href="/"
@@ -106,44 +107,49 @@ export function Header() {
           className="flex shrink-0 items-center rounded-sm"
           aria-label="Sujan Sapkota — home"
         >
-          <span className="block text-xl font-bold tracking-tight text-navy-900 sm:text-2xl">
+          <span className="block text-xl font-bold tracking-tight text-ink sm:text-2xl">
             Sujan Sapkota
           </span>
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-4 xl:flex">
-          {mainNav.map((item) => {
-            const active = isActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "relative rounded-sm py-2 text-[13px] font-medium transition-colors hover:text-navy-900",
-                  active ? "text-navy-900" : "text-muted",
-                )}
-              >
-                {item.label}
-                {active && (
-                  <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-gold-500" />
-                )}
-              </Link>
-            );
-          })}
-        </nav>
+        <div className="flex shrink-0 items-center gap-4 sm:gap-6">
+          <nav aria-label="Main navigation" className="hidden items-center gap-4 xl:flex">
+            {mainNav.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "relative rounded-sm py-2 text-[13px] font-medium transition-colors hover:text-ink",
+                    active ? "text-ink" : "text-muted",
+                  )}
+                >
+                  {item.label}
+                  {active && (
+                    <span className="absolute inset-x-0 -bottom-1 h-0.5 rounded-full bg-gold-500" />
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
 
-        <button
-          ref={menuButtonRef}
-          type="button"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={handleToggle}
-          className="inline-flex h-10 items-center gap-2 rounded-md border border-line px-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-cream xl:hidden"
-        >
-          {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          <span>{open ? "Close" : "Menu"}</span>
-        </button>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              ref={menuButtonRef}
+              type="button"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={handleToggle}
+              className="inline-flex h-10 items-center gap-2 rounded-md border border-line px-3 text-sm font-semibold text-ink transition-colors hover:bg-cream xl:hidden"
+            >
+              {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              <span>{open ? "Close" : "Menu"}</span>
+            </button>
+          </div>
+        </div>
       </Container>
 
       {open && (
@@ -153,7 +159,7 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="mobile-menu-title"
-          className="max-h-[calc(100vh-72px)] overflow-y-auto border-t border-line bg-white shadow-float"
+          className="max-h-[calc(100vh-72px)] overflow-y-auto border-t border-line bg-surface shadow-float"
         >
           <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 py-8">
             <h2 id="mobile-menu-title" className="sr-only">

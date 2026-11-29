@@ -29,7 +29,7 @@ export default function ResourcesPage() {
             {resources.map((resource) => (
               <article
                 key={resource.slug}
-                className="flex h-full flex-col rounded-xl border border-line bg-white p-7 shadow-soft"
+                className="flex h-full flex-col rounded-xl border border-line bg-surface p-7 shadow-soft"
               >
                 <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy-900 text-gold-400">
                   <FileText aria-hidden="true" className="h-5 w-5" />
@@ -40,11 +40,11 @@ export default function ResourcesPage() {
                 </p>
                 <dl className="mt-6 space-y-2 border-t border-line pt-4 text-xs">
                   <div className="flex gap-2">
-                    <dt className="font-semibold text-navy-900">Use:</dt>
+                    <dt className="font-semibold text-ink">Use:</dt>
                     <dd className="text-muted">{resource.intendedUse}</dd>
                   </div>
                   <div className="flex gap-2">
-                    <dt className="font-semibold text-navy-900">File:</dt>
+                    <dt className="font-semibold text-ink">File:</dt>
                     <dd className="text-muted">{resource.fileType}</dd>
                   </div>
                 </dl>
@@ -64,7 +64,7 @@ export default function ResourcesPage() {
         </Container>
       </section>
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-surface py-16 sm:py-20">
         <Container className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <SectionHeading
             eyebrow="How to use these files"

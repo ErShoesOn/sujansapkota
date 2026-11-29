@@ -49,12 +49,12 @@ export default function DisclaimerPage() {
       <section className="bg-cream py-14 sm:py-16">
         <Container className="grid gap-6 md:grid-cols-2">
           {points.map((point) => (
-            <div key={point.title} className="rounded-xl border border-line bg-white p-6 shadow-soft">
-              <h2 className="text-base font-bold text-navy-900">{point.title}</h2>
+            <div key={point.title} className="rounded-xl border border-line bg-surface p-6 shadow-soft">
+              <h2 className="text-base font-bold text-ink">{point.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">{point.text}</p>
             </div>
           ))}
-          <div className="rounded-xl border border-gold-400/40 bg-white p-6 md:col-span-2">
+          <div className="rounded-xl border border-gold-400/40 bg-surface p-6 md:col-span-2">
             <p className="text-sm leading-relaxed text-charcoal/85">
               If you need guidance for a specific tender or contract, call or message
               on WhatsApp and provide the relevant documents and context.

@@ -177,7 +177,7 @@ function pageWindow(current: number, total: number): Array<number | "ellipsis"> 
 }
 
 const selectClassName =
-  "h-11 w-full rounded-lg border border-line bg-white px-3 text-sm text-navy-900 transition-colors hover:border-navy-600 focus:border-gold-500 focus:outline-none";
+  "h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink transition-colors hover:border-navy-600 focus:border-gold-500 focus:outline-none";
 
 export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
   const [query, setQuery] = useState("");
@@ -294,9 +294,9 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
 
   return (
     <div>
-      <div className="rounded-2xl border border-line bg-white p-5 shadow-soft sm:p-6">
+      <div className="rounded-2xl border border-line bg-surface p-5 shadow-soft sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="flex items-center gap-2 text-lg font-semibold text-navy-900">
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-ink">
             <SlidersHorizontal aria-hidden="true" className="h-5 w-5 text-gold-600" />
             Filter notices
           </h2>
@@ -304,7 +304,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
             <button
               type="button"
               onClick={clearFilters}
-              className="rounded-sm text-sm font-semibold text-navy-700 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-navy-900"
+              className="rounded-sm text-sm font-semibold text-ink-soft underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-ink"
             >
               Clear filters
             </button>
@@ -333,7 +333,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
                   setPage(1);
                 }}
                 placeholder="Project name, IFB No. or public entity"
-                className="h-11 w-full rounded-lg border border-line bg-white pl-9 pr-3 text-sm text-navy-900 placeholder:text-muted/80 hover:border-navy-600 focus:border-gold-500 focus:outline-none"
+                className="h-11 w-full rounded-lg border border-line bg-surface pl-9 pr-3 text-sm text-ink placeholder:text-muted/80 hover:border-navy-600 focus:border-gold-500 focus:outline-none"
               />
             </div>
           </div>
@@ -468,12 +468,12 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
         >
           <p>
             Showing{" "}
-            <strong className="font-semibold text-navy-900">
+            <strong className="font-semibold text-ink">
               {filtered.length === 0 ? 0 : start + 1}–
               {Math.min(start + PAGE_SIZE, filtered.length)}
             </strong>{" "}
             of{" "}
-            <strong className="font-semibold text-navy-900">
+            <strong className="font-semibold text-ink">
               {filtered.length.toLocaleString()}
             </strong>{" "}
             loaded notices
@@ -485,8 +485,8 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
         </div>
 
         {feed.error ? (
-          <div className="rounded-2xl border border-line bg-white p-8 text-center shadow-soft">
-            <p className="font-semibold text-navy-900">{feed.error}</p>
+          <div className="rounded-2xl border border-line bg-surface p-8 text-center shadow-soft">
+            <p className="font-semibold text-ink">{feed.error}</p>
             <p className="mt-2 text-sm text-muted">
               Please check the official Bolpatra e-GP portal directly.
             </p>
@@ -494,15 +494,15 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
               href="https://bolpatra.gov.np/projects"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-700 hover:text-navy-900"
+              className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft hover:text-ink"
             >
               Open Bolpatra projects
               <ExternalLink aria-hidden="true" className="h-4 w-4" />
             </a>
           </div>
         ) : pageNotices.length === 0 ? (
-          <div className="rounded-2xl border border-line bg-white p-8 text-center shadow-soft">
-            <p className="font-semibold text-navy-900">
+          <div className="rounded-2xl border border-line bg-surface p-8 text-center shadow-soft">
+            <p className="font-semibold text-ink">
               No notices match these filters.
             </p>
             <p className="mt-2 text-sm text-muted">
@@ -520,7 +520,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
           </div>
         ) : (
           <>
-            <div className="hidden overflow-hidden rounded-2xl border border-line bg-white shadow-soft md:block">
+            <div className="hidden overflow-hidden rounded-2xl border border-line bg-surface shadow-soft md:block">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[980px] border-collapse text-left">
                   <thead className="bg-navy-900 text-white">
@@ -576,7 +576,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
                         className="border-t border-line align-top transition-colors hover:bg-cream/70"
                       >
                         <td className="px-4 py-4">
-                          <p className="font-mono text-xs font-semibold text-navy-900">
+                          <p className="font-mono text-xs font-semibold text-ink">
                             {notice.reference}
                           </p>
                           <p className="mt-1 text-[11px] text-muted">
@@ -589,7 +589,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`View ${notice.title} on Bolpatra`}
-                            className="font-semibold text-navy-900 hover:text-navy-700 hover:underline"
+                            className="font-semibold text-ink hover:text-ink-soft hover:underline"
                           >
                             {notice.title}
                           </a>
@@ -599,7 +599,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
                           </p>
                         </td>
                         <td className="px-4 py-4 text-xs text-muted">
-                          <p className="font-semibold text-navy-900">{notice.category}</p>
+                          <p className="font-semibold text-ink">{notice.category}</p>
                           <p className="mt-1">{notice.method}</p>
                           <p className="mt-0.5 line-clamp-2">{notice.contractType}</p>
                         </td>
@@ -615,7 +615,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
                             {notice.envelopeProcedure}
                           </span>
                         </td>
-                        <td className="whitespace-nowrap px-4 py-4 text-xs text-navy-900">
+                        <td className="whitespace-nowrap px-4 py-4 text-xs text-ink">
                           {notice.deadlineAt}
                           <DeadlineRemaining
                             deadlineIso={notice.deadlineAtIso}
@@ -638,7 +638,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Open ${notice.reference} on Bolpatra`}
-                            className="inline-flex items-center gap-1 rounded-sm text-xs font-semibold text-navy-700 hover:text-navy-900"
+                            className="inline-flex items-center gap-1 rounded-sm text-xs font-semibold text-ink-soft hover:text-ink"
                           >
                             View
                             <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
@@ -655,7 +655,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
               {pageNotices.map((notice) => (
                 <li
                   key={notice.id}
-                  className="rounded-xl border border-line bg-white p-4 shadow-soft"
+                  className="rounded-xl border border-line bg-surface p-4 shadow-soft"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
@@ -676,7 +676,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`View ${notice.title} on Bolpatra`}
-                    className="mt-3 block font-semibold leading-snug text-navy-900 hover:text-navy-700 hover:underline"
+                    className="mt-3 block font-semibold leading-snug text-ink hover:text-ink-soft hover:underline"
                   >
                     {notice.title}
                   </a>
@@ -686,19 +686,19 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
                   <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
                     <div>
                       <dt className="text-muted">Envelope</dt>
-                      <dd className="mt-0.5 font-medium text-navy-900">
+                      <dd className="mt-0.5 font-medium text-ink">
                         {notice.envelopeProcedure}
                       </dd>
                     </div>
                     <div>
                       <dt className="text-muted">Method</dt>
-                      <dd className="mt-0.5 font-medium text-navy-900">
+                      <dd className="mt-0.5 font-medium text-ink">
                         {notice.method}
                       </dd>
                     </div>
                     <div className="col-span-2">
                       <dt className="text-muted">Deadline</dt>
-                      <dd className="mt-0.5 font-medium text-navy-900">
+                      <dd className="mt-0.5 font-medium text-ink">
                         {notice.deadlineAt}
                         <DeadlineRemaining
                           deadlineIso={notice.deadlineAtIso}
@@ -708,7 +708,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
                     </div>
                     <div className="col-span-2">
                       <dt className="text-muted">Location</dt>
-                      <dd className="mt-0.5 font-medium text-navy-900">
+                      <dd className="mt-0.5 font-medium text-ink">
                         {notice.location}
                       </dd>
                     </div>
@@ -718,7 +718,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
                     href={notice.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-700 hover:text-navy-900"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-ink-soft hover:text-ink"
                   >
                     View on Bolpatra
                     <ExternalLink aria-hidden="true" className="h-4 w-4" />
@@ -735,7 +735,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
                 type="button"
                 onClick={() => setPage((value) => Math.max(1, value - 1))}
                 disabled={currentPage === 1}
-                className="inline-flex h-10 items-center gap-1.5 rounded-md border border-line bg-white px-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-cream disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-10 items-center gap-1.5 rounded-md border border-line bg-surface px-3 text-sm font-semibold text-ink transition-colors hover:bg-cream disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ChevronLeft aria-hidden="true" className="h-4 w-4" />
                 Previous
@@ -761,7 +761,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
                         "inline-flex h-9 min-w-9 items-center justify-center rounded-md px-2.5 text-sm font-semibold transition-colors",
                         item === currentPage
                           ? "bg-navy-900 text-white"
-                          : "text-muted hover:bg-white hover:text-navy-900",
+                          : "text-muted hover:bg-surface hover:text-ink",
                       )}
                     >
                       {item}
@@ -774,7 +774,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
                 type="button"
                 onClick={() => setPage((value) => Math.min(totalPages, value + 1))}
                 disabled={currentPage === totalPages}
-                className="inline-flex h-10 items-center gap-1.5 rounded-md border border-line bg-white px-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-cream disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-10 items-center gap-1.5 rounded-md border border-line bg-surface px-3 text-sm font-semibold text-ink transition-colors hover:bg-cream disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Next
                 <ChevronRight aria-hidden="true" className="h-4 w-4" />
@@ -790,7 +790,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
           href="https://bolpatra.gov.np/"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-medium text-navy-700 underline decoration-gold-500 decoration-2 underline-offset-2 hover:text-navy-900"
+          className="font-medium text-ink-soft underline decoration-gold-500 decoration-2 underline-offset-2 hover:text-ink"
         >
           Bolpatra e-GP, Public Procurement Monitoring Office
         </a>
