@@ -13,27 +13,6 @@ import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 20;
 
-type SortKey =
-  | "published-desc"
-  | "published-asc"
-  | "deadline-asc"
-  | "deadline-desc"
-  | "reference-asc"
-  | "reference-desc"
-  | "title-asc"
-  | "title-desc";
-
-const sortOptions: { value: SortKey; label: string }[] = [
-  { value: "published-desc", label: "Published: newest first" },
-  { value: "published-asc", label: "Published: oldest first" },
-  { value: "deadline-asc", label: "Deadline: earliest first" },
-  { value: "deadline-desc", label: "Deadline: latest first" },
-  { value: "reference-asc", label: "IFB No.: A–Z" },
-  { value: "reference-desc", label: "IFB No.: Z–A" },
-  { value: "title-asc", label: "Project name: A–Z" },
-  { value: "title-desc", label: "Project name: Z–A" },
-];
-
 const statusLabels: Record<string, string> = {
   PUBLISHED: "Open",
   CLOSED: "Closed",
@@ -72,6 +51,18 @@ function formatCheckedAt(value: string) {
 function timeValue(value: string) {
   const time = new Date(value).getTime();
   return Number.isNaN(time) ? 0 : time;
+}
+
+function nepalDateKey(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kathmandu",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
 }
 
 function deadlineRemaining(deadlineIso: string, now: number) {
@@ -122,37 +113,10 @@ function DeadlineRemaining({
   );
 }
 
-function sortNotices(notices: TenderNotice[], sort: SortKey) {
-  const sorted = [...notices];
-
-  switch (sort) {
-    case "published-desc":
-      return sorted.sort(
-        (a, b) => timeValue(b.publishedAtIso) - timeValue(a.publishedAtIso),
-      );
-    case "published-asc":
-      return sorted.sort(
-        (a, b) => timeValue(a.publishedAtIso) - timeValue(b.publishedAtIso),
-      );
-    case "deadline-asc":
-      return sorted.sort(
-        (a, b) => timeValue(a.deadlineAtIso) - timeValue(b.deadlineAtIso),
-      );
-    case "deadline-desc":
-      return sorted.sort(
-        (a, b) => timeValue(b.deadlineAtIso) - timeValue(a.deadlineAtIso),
-      );
-    case "reference-asc":
-      return sorted.sort((a, b) => a.reference.localeCompare(b.reference));
-    case "reference-desc":
-      return sorted.sort((a, b) => b.reference.localeCompare(a.reference));
-    case "title-asc":
-      return sorted.sort((a, b) => a.title.localeCompare(b.title));
-    case "title-desc":
-      return sorted.sort((a, b) => b.title.localeCompare(a.title));
-    default:
-      return sorted;
-  }
+function sortNewestFirst(notices: TenderNotice[]) {
+  return [...notices].sort(
+    (a, b) => timeValue(b.publishedAtIso) - timeValue(a.publishedAtIso),
+  );
 }
 
 function pageWindow(current: number, total: number): Array<number | "ellipsis"> {
@@ -185,7 +149,8 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
   const [category, setCategory] = useState("all");
   const [status, setStatus] = useState("all");
   const [district, setDistrict] = useState("all");
-  const [sort, setSort] = useState<SortKey>("published-desc");
+  const [publishedDate, setPublishedDate] = useState("");
+  const [deadlineDate, setDeadlineDate] = useState("");
   const [page, setPage] = useState(1);
   const [now, setNow] = useState(() => new Date(feed.fetchedAt).getTime());
 
@@ -247,6 +212,12 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
       }
       if (category !== "all" && notice.category !== category) return false;
       if (status !== "all" && notice.status !== status) return false;
+      if (publishedDate && nepalDateKey(notice.publishedAtIso) !== publishedDate) {
+        return false;
+      }
+      if (deadlineDate && nepalDateKey(notice.deadlineAtIso) !== deadlineDate) {
+        return false;
+      }
       if (
         districtNeedle &&
         notice.district !== district &&
@@ -266,8 +237,17 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
       return true;
     });
 
-    return sortNotices(matches, sort);
-  }, [feed.notices, query, envelope, category, status, district, sort]);
+    return sortNewestFirst(matches);
+  }, [
+    feed.notices,
+    query,
+    envelope,
+    category,
+    status,
+    district,
+    publishedDate,
+    deadlineDate,
+  ]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const currentPage = Math.min(page, totalPages);
@@ -280,7 +260,7 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
     category !== "all" ||
     status !== "all" ||
     district !== "all" ||
-    sort !== "published-desc";
+    Boolean(publishedDate || deadlineDate);
 
   function clearFilters() {
     setQuery("");
@@ -288,7 +268,8 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
     setCategory("all");
     setStatus("all");
     setDistrict("all");
-    setSort("published-desc");
+    setPublishedDate("");
+    setDeadlineDate("");
     setPage(1);
   }
 
@@ -437,26 +418,40 @@ export function TenderBrowser({ feed }: { feed: BolpatraFeed }) {
 
           <div>
             <label
-              htmlFor="tender-sort"
+              htmlFor="tender-published-date"
               className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted"
             >
-              Sort by
+              Published date
             </label>
-            <select
-              id="tender-sort"
-              value={sort}
+            <input
+              id="tender-published-date"
+              type="date"
+              value={publishedDate}
               onChange={(event) => {
-                setSort(event.target.value as SortKey);
+                setPublishedDate(event.target.value);
                 setPage(1);
               }}
               className={selectClassName}
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="tender-deadline-date"
+              className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted"
             >
-              {sortOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
+              Deadline date
+            </label>
+            <input
+              id="tender-deadline-date"
+              type="date"
+              value={deadlineDate}
+              onChange={(event) => {
+                setDeadlineDate(event.target.value);
+                setPage(1);
+              }}
+              className={selectClassName}
+            />
           </div>
         </div>
       </div>
