@@ -8,6 +8,7 @@ type CreateMetadataOptions = {
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  keywords?: string[];
   noIndex?: boolean;
 };
 
@@ -18,6 +19,7 @@ export function createMetadata({
   type = "website",
   publishedTime,
   modifiedTime,
+  keywords,
   noIndex = false,
 }: CreateMetadataOptions): Metadata {
   const canonical = new URL(path, `${site.url}/`).toString();
@@ -26,6 +28,7 @@ export function createMetadata({
   return {
     title,
     description,
+    keywords,
     alternates: { canonical },
     openGraph: {
       title,
@@ -54,6 +57,12 @@ export function createMetadata({
     },
     robots: noIndex
       ? { index: false, follow: false }
-      : { index: true, follow: true },
+      : {
+          index: true,
+          follow: true,
+          "max-snippet": -1,
+          "max-image-preview": "large",
+          "max-video-preview": -1,
+        },
   };
 }

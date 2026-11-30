@@ -3,8 +3,10 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { FAQ } from "@/components/ui/FAQ";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { faqSchema } from "@/lib/schema";
+import { faqSchema, itemListSchema } from "@/lib/schema";
 import { services } from "@/lib/services";
 import { createMetadata } from "@/lib/metadata";
 
@@ -36,7 +38,19 @@ const serviceFaqs = [
 export default function ServicesPage() {
   return (
     <>
-      <JsonLd value={faqSchema(serviceFaqs)} />
+      <JsonLd
+        value={[
+          faqSchema(serviceFaqs),
+          itemListSchema({
+            name: "Procurement support services",
+            path: "/services",
+            items: services.map((service) => ({
+              name: service.title,
+              path: `/services/${service.slug}`,
+            })),
+          }),
+        ]}
+      />
       <PageHeader
         eyebrow="Services"
         title="Procurement support services"
@@ -83,6 +97,17 @@ export default function ServicesPage() {
               </Link>
             ))}
           </div>
+        </Container>
+      </section>
+
+      <section className="bg-surface py-16 sm:py-20">
+        <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHeading
+            eyebrow="Common questions"
+            title="Questions about support"
+            description="Clear answers before you get in touch."
+          />
+          <FAQ items={serviceFaqs} />
         </Container>
       </section>
     </>

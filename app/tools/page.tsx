@@ -3,8 +3,10 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { FAQ } from "@/components/ui/FAQ";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbSchema } from "@/lib/schema";
+import { faqSchema, itemListSchema } from "@/lib/schema";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createMetadata({
@@ -50,9 +52,38 @@ const tools: Tool[] = [
   },
 ];
 
+const toolFaqs = [
+  {
+    question: "How does the average bid calculator work?",
+    answer:
+      "Enter the engineer's estimate and the submitted bid prices. The tool rejects bids above the estimate and bids more than 30% below it, averages only the remaining responsive bids, and treats the bid closest to that average as the winner. Identical closest bids are flagged as a tie.",
+  },
+  {
+    question: "Does using a tool guarantee a tender award?",
+    answer:
+      "No. Evaluation and award decisions belong to the procuring entity. These tools help you check numbers and find notices; they do not guarantee any outcome.",
+  },
+  {
+    question: "Where do the tender notices come from?",
+    answer:
+      "Tender Search shows published notices from the official Bolpatra e-GP portal and links to the original notice. Always verify the details on Bolpatra before submitting.",
+  },
+];
+
 export default function ToolsPage() {
   return (
     <>
+      <JsonLd
+        value={[
+          itemListSchema({
+            name: "Public procurement tools",
+            path: "/tools",
+            items: tools.map((tool) => ({ name: tool.title, path: tool.href ?? `/tools#${tool.slug}` })),
+          }),
+          faqSchema(toolFaqs),
+        ]}
+      />
+
       <PageHeader
         eyebrow="Tools"
         title="Tools"
@@ -127,7 +158,16 @@ export default function ToolsPage() {
         </Container>
       </section>
 
-      <JsonLd value={breadcrumbSchema(breadcrumbs)} />
+      <section className="bg-surface py-16 sm:py-20">
+        <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHeading
+            eyebrow="Common questions"
+            title="Questions about these tools"
+            description="Short answers to help you use the tools correctly."
+          />
+          <FAQ items={toolFaqs} />
+        </Container>
+      </section>
     </>
   );
 }

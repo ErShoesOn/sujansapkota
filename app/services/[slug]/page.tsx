@@ -9,7 +9,7 @@ import { FAQ } from "@/components/ui/FAQ";
 import { Button } from "@/components/ui/Button";
 import { CTA } from "@/components/ui/CTA";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { breadcrumbSchema, faqSchema, serviceSchema } from "@/lib/schema";
+import { faqSchema, serviceSchema } from "@/lib/schema";
 import { createMetadata } from "@/lib/metadata";
 import { getService, services } from "@/lib/services";
 
@@ -92,10 +92,6 @@ export default async function ServiceDetailPage({ params }: Props) {
             path: `/services/${service.slug}`,
           }),
           faqSchema(service.faqs),
-          breadcrumbSchema([
-            { name: "Services", path: "/services" },
-            { name: service.title, path: `/services/${service.slug}` },
-          ]),
         ]}
       />
 

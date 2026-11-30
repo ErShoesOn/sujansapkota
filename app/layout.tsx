@@ -6,7 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { createMetadata } from "@/lib/metadata";
-import { personSchema, webSiteSchema } from "@/lib/schema";
+import { siteGraphSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -24,7 +24,19 @@ const headingFont = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  ...createMetadata({ title: site.title, description: site.description }),
+  ...createMetadata({
+    title: site.title,
+    description: site.description,
+    keywords: [
+      "Sujan Sapkota",
+      "Er Sujan Sapkota",
+      "Sujan Sapkota public procurement",
+      "public procurement Nepal",
+      "Bolpatra e-GP Nepal",
+      "tender preparation Nepal",
+      "average bid calculator Nepal",
+    ],
+  }),
   metadataBase: new URL(site.url),
   applicationName: site.name,
   verification: {
@@ -70,7 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body>
-        <JsonLd value={[personSchema(), webSiteSchema()]} />
+        <JsonLd value={siteGraphSchema()} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-navy-900 focus:px-4 focus:py-2 focus:text-white"

@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ArticleCard } from "@/components/articles/ArticleCard";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { getAllArticles } from "@/lib/content";
 import { createMetadata } from "@/lib/metadata";
+import { itemListSchema } from "@/lib/schema";
 
 export const metadata: Metadata = createMetadata({
   title: "Blog | Public Procurement Guides for Nepal",
@@ -23,6 +25,17 @@ export default function BlogPage() {
 
   return (
     <>
+      <JsonLd
+        value={itemListSchema({
+          name: "Public procurement articles",
+          path: "/blog",
+          items: articles.map((article) => ({
+            name: article.title,
+            path: `/blog/${article.slug}`,
+          })),
+        })}
+      />
+
       <PageHeader
         eyebrow="Articles"
         title="Blog"

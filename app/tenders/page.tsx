@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { JsonLd } from "@/components/seo/JsonLd";
 import { TenderBrowser } from "@/components/tenders/TenderBrowser";
 import { getBolpatraFeed } from "@/lib/bolpatra";
 import { createMetadata } from "@/lib/metadata";
-import { breadcrumbSchema } from "@/lib/schema";
 
 export const revalidate = 3600;
 
@@ -40,8 +38,6 @@ export default async function TendersPage() {
           <TenderBrowser feed={feed} />
         </Container>
       </section>
-
-      <JsonLd value={breadcrumbSchema(breadcrumbs)} />
     </>
   );
 }

@@ -23,21 +23,22 @@ const staticPages: Array<{
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = site.url.replace(/\/$/, "");
+  const toUrl = (path: string) => `${base}${path === "/" ? "" : path}`;
 
   const pages = staticPages.map(({ path, priority, changeFrequency }) => ({
-    url: `${base}${path}`,
+    url: toUrl(path),
     changeFrequency: changeFrequency ?? ("monthly" as const),
     priority,
   }));
 
   const servicePages = services.map((service) => ({
-    url: `${base}/services/${service.slug}`,
+    url: toUrl(`/services/${service.slug}`),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
 
   const articles = getAllArticles().map((article) => ({
-    url: `${base}/blog/${article.slug}`,
+    url: toUrl(`/blog/${article.slug}`),
     lastModified: article.updatedAt || article.publishedAt,
     changeFrequency: "monthly" as const,
     priority: 0.6,

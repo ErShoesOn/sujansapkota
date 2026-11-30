@@ -3,8 +3,11 @@ import { ExternalLink, FileText, ShieldCheck } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { FAQ } from "@/components/ui/FAQ";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { resources } from "@/content/resources";
 import { createMetadata } from "@/lib/metadata";
+import { faqSchema, itemListSchema } from "@/lib/schema";
 
 export const metadata: Metadata = createMetadata({
   title: "Downloadable Procurement Resources and Checklists | Nepal",
@@ -13,9 +16,41 @@ export const metadata: Metadata = createMetadata({
   path: "/resources",
 });
 
+const resourceFaqs = [
+  {
+    question: "Where can I read the Public Procurement Act and Regulation?",
+    answer:
+      "Use the View PDF links above. Each link opens the document in a new tab so you can read it there or save it with your browser's PDF viewer.",
+  },
+  {
+    question: "Can I download these procurement documents here?",
+    answer:
+      "The links open PDFs in a new tab. Downloading is optional and done from your browser's PDF viewer, not from a download button on this page.",
+  },
+  {
+    question: "Are these resources legal advice?",
+    answer:
+      "No. They are reference documents. Requirements differ between tenders, so always follow the actual tender document, its amendments and the current official e-GP instructions.",
+  },
+];
+
 export default function ResourcesPage() {
   return (
     <>
+      <JsonLd
+        value={[
+          itemListSchema({
+            name: "Public procurement resources",
+            path: "/resources",
+            items: resources.map((resource) => ({
+              name: resource.title,
+              path: resource.href,
+            })),
+          }),
+          faqSchema(resourceFaqs),
+        ]}
+      />
+
       <PageHeader
         eyebrow="Resources"
         title="Downloadable procurement resources"
@@ -88,6 +123,17 @@ export default function ResourcesPage() {
               </p>
             </div>
           </div>
+        </Container>
+      </section>
+
+      <section className="bg-cream py-16 sm:py-20">
+        <Container className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <SectionHeading
+            eyebrow="Common questions"
+            title="Questions about these resources"
+            description="Short answers before you open a document."
+          />
+          <FAQ items={resourceFaqs} />
         </Container>
       </section>
     </>

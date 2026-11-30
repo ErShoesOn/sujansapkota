@@ -1,0 +1,46 @@
+# sapkotasujan.com.np
+
+> Official website of Er Sujan Sapkota, a Public Procurement Consultant based in Nepal with 10+ years of experience in roads and bridges work since 2015. The site explains public procurement in Nepal, shows live Bolpatra tender notices, and provides practical tools and guides for contractors.
+
+Canonical URL: https://www.sapkotasujan.com.np/
+
+## Entity
+
+- Name: Er Sujan Sapkota
+- Also known as: Sujan Sapkota, Er. Sujan Sapkota
+- Role: Public Procurement Consultant
+- Focus: Public procurement in Nepal, tendering, e-GP, Bolpatra, contract management
+- Location: Nepal
+- Experience: 10+ years
+- Qualification: MBA (Project Management), Bachelor in Engineering
+
+## Key pages
+
+- Home: https://www.sapkotasujan.com.np/
+- About Er Sujan Sapkota: https://www.sapkotasujan.com.np/about
+- Services: https://www.sapkotasujan.com.np/services
+- Live Bolpatra tenders: https://www.sapkotasujan.com.np/tenders
+- Blog: https://www.sapkotasujan.com.np/blog
+- Resources: https://www.sapkotasujan.com.np/resources
+- Tools: https://www.sapkotasujan.com.np/tools
+- Average Bid Calculator: https://www.sapkotasujan.com.np/average-bid-calculator
+- Contact: https://www.sapkotasujan.com.np/contact
+
+## Contact
+
+- Phone / WhatsApp: +977 98513 98513
+- Email: ersapkotasujan@gmail.com
+
+## Official and social profiles
+
+- YouTube: https://www.youtube.com/@LearnWithSujanYT
+- Facebook: https://www.facebook.com/LearnwithSujanYT
+- TikTok: https://www.tiktok.com/@learnwithsujanyt
+- Official Bolpatra e-GP portal: https://bolpatra.gov.np/
+
+## Quick answers
+
+- Public procurement in Nepal is the process used by government agencies to buy works, goods and services with public funds through a transparent and competitive process under Nepal's procurement rules and tender documents.
+- Bolpatra is Nepal's official e-GP portal for online tender participation. Tender notices on this site are fetched from Bolpatra and always link back to the official notice.
+- The average bid calculator rejects bids above the engineer's estimate and bids more than 30% below the estimate, averages only responsive bids, and shows the bid closest to the average as the winner.
+- Tender evaluation and award decisions belong to the procuring entity. No consultant can guarantee an award.

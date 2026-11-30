@@ -16,7 +16,7 @@ import {
 } from "@/lib/content";
 import { formatDate } from "@/lib/format";
 import { createMetadata } from "@/lib/metadata";
-import { articleSchema, breadcrumbSchema } from "@/lib/schema";
+import { articleSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -51,13 +51,7 @@ export default async function ArticlePage({ params }: Props) {
   return (
     <>
       <JsonLd
-        value={[
-          articleSchema(article),
-          breadcrumbSchema([
-            { name: "Blog", path: "/blog" },
-            { name: article.title, path: `/blog/${article.slug}` },
-          ]),
-        ]}
+        value={articleSchema(article)}
       />
 
       <PageHeader

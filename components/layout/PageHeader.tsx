@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import { Container } from "@/components/ui/Container";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import type { BreadcrumbItem } from "@/lib/schema";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, type BreadcrumbItem } from "@/lib/schema";
 
 export function PageHeader({
   eyebrow,
@@ -18,6 +19,7 @@ export function PageHeader({
 }) {
   return (
     <section className="border-b border-line bg-surface">
+      {breadcrumbs.length > 0 && <JsonLd value={breadcrumbSchema(breadcrumbs)} />}
       <Container className="py-12 sm:py-16">
         <Breadcrumbs items={breadcrumbs} />
         <p className="eyebrow">{eyebrow}</p>
