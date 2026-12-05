@@ -59,8 +59,15 @@ type TextPart = {
   bold?: boolean;
 };
 
+type PdfSection =
+  | "full"
+  | "loa"
+  | "jv-agreement-poa"
+  | { partnerIndex: number };
+
 async function createBidSubmissionPdfBlob(
   data: BidSubmissionData,
+  section: PdfSection = "full",
 ): Promise<Blob> {
   const [{ jsPDF }, { autoTable }] = await Promise.all([
     import("jspdf"),
@@ -534,33 +541,54 @@ async function createBidSubmissionPdfBlob(
   };
 
   const jvRepresentativeName = data.jvRepresentativeName || data.contractorRepresentative;
-  const jvRepresentativeDesignation = data.jvRepresentativeDesignation || data.signatoryDesignation;
+  const jvRepresentativeDesignation = "JV Representative";
 
-  if (data.mode === "jv") {
-    drawLetterOfBid({
-      letterhead: jvLetterhead,
-      signatoryName: jvRepresentativeName,
-      signatoryDesignation: jvRepresentativeDesignation,
-      onBehalfOf: data.jvName || "Joint Venture",
-      representativeName: jvRepresentativeName,
-    });
-  } else {
-    drawLetterOfBid({
-      letterhead: singleLetterhead,
-      signatoryName: data.signatoryName,
-      signatoryDesignation: data.signatoryDesignation,
-      onBehalfOf: data.bidderName,
-      representativeName: data.contractorRepresentative,
-    });
+  const wantsLoa = section === "full" || section === "loa";
+  const wantsJvAgreementPoa =
+    data.mode === "jv" && (section === "full" || section === "jv-agreement-poa");
+  const partnerIndexFilter =
+    typeof section === "object" && section !== null && "partnerIndex" in section
+      ? section.partnerIndex
+      : null;
+  const wantsPartnerDocs = data.mode === "jv" && (section === "full" || partnerIndexFilter !== null);
+  const wantsSingleFirmDocs = data.mode !== "jv" && section === "full";
+
+  let pageUsed = false;
+  const newPage = () => {
+    if (pageUsed) {
+      doc.addPage();
+    }
+    pageUsed = true;
+  };
+
+  if (wantsLoa) {
+    newPage();
+    if (data.mode === "jv") {
+      drawLetterOfBid({
+        letterhead: jvLetterhead,
+        signatoryName: jvRepresentativeName,
+        signatoryDesignation: jvRepresentativeDesignation,
+        onBehalfOf: data.jvName || "Joint Venture",
+        representativeName: jvRepresentativeName,
+      });
+    } else {
+      drawLetterOfBid({
+        letterhead: singleLetterhead,
+        signatoryName: data.signatoryName,
+        signatoryDesignation: data.signatoryDesignation,
+        onBehalfOf: data.bidderName,
+        representativeName: data.contractorRepresentative,
+      });
+    }
   }
 
   let y = 0;
 
-  if (data.mode !== "jv") {
+  if (wantsSingleFirmDocs) {
   // -------------------------------------------------------------------------
   // Page 2 - Power of Attorney
   // -------------------------------------------------------------------------
-  doc.addPage();
+  newPage();
   y = drawLetterhead();
   dateAtTop(y);
 
@@ -705,7 +733,7 @@ async function createBidSubmissionPdfBlob(
   // -------------------------------------------------------------------------
   // Page 3 - Declaration by the Bidder
   // -------------------------------------------------------------------------
-  doc.addPage();
+  newPage();
   y = drawLetterhead();
   dateAtTop(y);
 
@@ -760,7 +788,7 @@ async function createBidSubmissionPdfBlob(
   // -------------------------------------------------------------------------
   // Page 4 - Form LIT-1
   // -------------------------------------------------------------------------
-  doc.addPage();
+  newPage();
   y = drawLetterhead();
   y += 1;
   y = centered("Form LIT - 1: PENDING LITIGATION", y, 10);
@@ -833,7 +861,7 @@ async function createBidSubmissionPdfBlob(
   // -------------------------------------------------------------------------
   // Page 5 - Form ELI-3
   // -------------------------------------------------------------------------
-  doc.addPage();
+  newPage();
   y = drawLetterhead();
   y += 4;
   y = centered("Form ELI – 3: Bidder’s Running Contracts", y, 10);
@@ -878,11 +906,15 @@ async function createBidSubmissionPdfBlob(
   );
 
   simpleSignature(y + 30);
-  } else {
+  }
+
+  const allPartners = data.partners.slice(0, 3);
+
+  if (wantsJvAgreementPoa) {
     // -----------------------------------------------------------------------
     // JV Agreement
     // -----------------------------------------------------------------------
-    doc.addPage();
+    newPage();
     y = drawLetterhead(jvLetterhead);
     dateAtTop(y);
 
@@ -893,7 +925,6 @@ async function createBidSubmissionPdfBlob(
     doc.text("Joint Venture Agreement", MARGIN, y);
     y += 8;
 
-    const allPartners = data.partners.slice(0, 3);
     const partnerNames = allPartners.map((_, index) => partnerRole(index));
     const partnerNameList =
       partnerNames.length <= 2
@@ -994,7 +1025,7 @@ async function createBidSubmissionPdfBlob(
     );
 
     // JV agreement signatures
-    const sigTop = Math.max(y + 14, BOTTOM - 55);
+    const sigTop = Math.max(y + 30, BOTTOM - 55);
     const leftX = MARGIN;
     const rightEdge = PAGE_WIDTH - MARGIN;
     const centreX = PAGE_WIDTH / 2;
@@ -1034,7 +1065,7 @@ async function createBidSubmissionPdfBlob(
     // -----------------------------------------------------------------------
     // JV POA
     // -----------------------------------------------------------------------
-    doc.addPage();
+    newPage();
     y = drawLetterhead(jvLetterhead);
     dateAtTop(y);
 
@@ -1145,7 +1176,9 @@ async function createBidSubmissionPdfBlob(
       drawJvPoaPartnerSignature(allPartners[1], 1, "right", partnerSigTop);
       drawJvPoaPartnerSignature(allPartners[2], 2, "center", partnerSigTop + 28);
     }
+  }
 
+  if (wantsPartnerDocs) {
     // -----------------------------------------------------------------------
     // Per-partner company forms
     // -----------------------------------------------------------------------
@@ -1165,7 +1198,7 @@ async function createBidSubmissionPdfBlob(
       };
 
       // Company POA
-      doc.addPage();
+      newPage();
       y = drawLetterhead(profile);
       dateAtTop(y);
       y += 9;
@@ -1262,7 +1295,7 @@ async function createBidSubmissionPdfBlob(
       doc.text(blankValue(partner.companyName), rightEdge, companyY + 6, { align: "right" });
 
       // Declaration
-      doc.addPage();
+      newPage();
       y = drawLetterhead(profile);
       dateAtTop(y);
       y += 9;
@@ -1289,7 +1322,7 @@ async function createBidSubmissionPdfBlob(
       simpleSignature(y + 30, signProfile);
 
       // LIT-1
-      doc.addPage();
+      newPage();
       y = drawLetterhead(profile);
       y += 1;
       y = centered("Form LIT - 1: PENDING LITIGATION", y, 10);
@@ -1322,7 +1355,7 @@ async function createBidSubmissionPdfBlob(
       simpleSignature(y + 30, signProfile);
 
       // ELI-3
-      doc.addPage();
+      newPage();
       y = drawLetterhead(profile);
       y += 4;
       y = centered("Form ELI – 3: Bidder’s Running Contracts", y, 10);
@@ -1338,8 +1371,13 @@ async function createBidSubmissionPdfBlob(
       simpleSignature(y + 30, signProfile);
     };
 
-    allPartners.forEach((partner, index) => {
-      renderPartnerCompanyForms(partner, index);
+    const partnersToRender =
+      partnerIndexFilter !== null
+        ? allPartners.filter((_, index) => index === partnerIndexFilter)
+        : allPartners;
+    partnersToRender.forEach((partner, index) => {
+      const originalIndex = allPartners.indexOf(partner);
+      renderPartnerCompanyForms(partner, originalIndex >= 0 ? originalIndex : index);
     });
   }
 
@@ -1351,13 +1389,74 @@ export type BidSubmissionPdfView = {
   filename: string;
 };
 
+export type BidSubmissionPdfSection = {
+  key: string;
+  label: string;
+  url: string;
+  filename: string;
+};
+
+function makeView(blob: Blob, filename: string): BidSubmissionPdfView {
+  return { url: URL.createObjectURL(blob), filename };
+}
+
+function sectionFileName(name: string) {
+  const safe = name.replace(/[\\/:*?"<>|]+/g, "-").trim() || "document";
+  return `${safe}.pdf`;
+}
+
 export async function createBidSubmissionPdfView(
   data: BidSubmissionData,
 ): Promise<BidSubmissionPdfView> {
-  const blob = await createBidSubmissionPdfBlob(data);
+  const blob = await createBidSubmissionPdfBlob(data, "full");
+  return makeView(blob, bidFileName(data));
+}
 
-  return {
-    url: URL.createObjectURL(blob),
-    filename: bidFileName(data),
-  };
+export async function createBidSubmissionPdfSections(
+  data: BidSubmissionData,
+): Promise<BidSubmissionPdfSection[]> {
+  if (data.mode !== "jv") {
+    const full = await createBidSubmissionPdfView(data);
+    return [{ key: "full", label: "Full bid package", ...full }];
+  }
+
+  const [loaBlob, jvBlob] = await Promise.all([
+    createBidSubmissionPdfBlob(data, "loa"),
+    createBidSubmissionPdfBlob(data, "jv-agreement-poa"),
+  ]);
+
+  const sections: BidSubmissionPdfSection[] = [
+    {
+      key: "loa",
+      label: "Letter of Bid",
+      ...makeView(loaBlob, sectionFileName("Letter of Bid")),
+    },
+    {
+      key: "jv-agreement-poa",
+      label: "JV Agreement & JV POA",
+      ...makeView(jvBlob, sectionFileName("JV Agreement and POA")),
+    },
+  ];
+
+  const partnerBlobs = await Promise.all(
+    data.partners.map((_, index) =>
+      createBidSubmissionPdfBlob(data, { partnerIndex: index }),
+    ),
+  );
+
+  partnerBlobs.forEach((blob, index) => {
+    const role =
+      index === 0 ? "Lead Partner" : index === 1 ? "Sub Partner" : "Third Partner";
+    const name =
+      data.partners[index]?.shortName?.trim() ||
+      data.partners[index]?.companyName?.trim() ||
+      role;
+    sections.push({
+      key: `partner-${index}`,
+      label: `${role} Documents (${name})`,
+      ...makeView(blob, sectionFileName(`${role} Documents`)),
+    });
+  });
+
+  return sections;
 }

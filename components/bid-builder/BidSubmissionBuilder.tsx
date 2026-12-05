@@ -45,8 +45,8 @@ import {
   type RunningContractRow,
 } from "@/lib/bidSubmission";
 import {
-  createBidSubmissionPdfView,
-  type BidSubmissionPdfView,
+  createBidSubmissionPdfSections,
+  type BidSubmissionPdfSection,
 } from "@/lib/downloadBidSubmissionPdf";
 import { cn } from "@/lib/utils";
 
@@ -98,7 +98,8 @@ export function BidSubmissionBuilder() {
   const [loaded, setLoaded] = useState(false);
   const [saved, setSaved] = useState(false);
   const [generating, setGenerating] = useState(false);
-  const [pdfView, setPdfView] = useState<BidSubmissionPdfView | null>(null);
+  const [pdfSections, setPdfSections] = useState<BidSubmissionPdfSection[]>([]);
+  const [activePdfKey, setActivePdfKey] = useState<string | null>(null);
   const [pdfError, setPdfError] = useState("");
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -138,7 +139,7 @@ export function BidSubmissionBuilder() {
   }, [data, loaded]);
 
   useEffect(() => {
-    if (!pdfView) return;
+    if (pdfSections.length === 0) return;
 
     document.body.style.overflow = "hidden";
     closeButtonRef.current?.focus();
@@ -146,7 +147,8 @@ export function BidSubmissionBuilder() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        setPdfView(null);
+        setPdfSections([]);
+        setActivePdfKey(null);
       }
     };
 
@@ -154,10 +156,10 @@ export function BidSubmissionBuilder() {
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = "";
-      URL.revokeObjectURL(pdfView.url);
+      pdfSections.forEach((section) => URL.revokeObjectURL(section.url));
       requestAnimationFrame(() => triggerRef.current?.focus());
     };
-  }, [pdfView]);
+  }, [pdfSections]);
 
   function update<K extends keyof BidSubmissionData>(
     field: K,
@@ -579,8 +581,9 @@ export function BidSubmissionBuilder() {
     setPdfError("");
 
     try {
-      const view = await createBidSubmissionPdfView(data);
-      setPdfView(view);
+      const sections = await createBidSubmissionPdfSections(data);
+      setPdfSections(sections);
+      setActivePdfKey(sections[0]?.key ?? null);
     } catch (error) {
       console.error("Could not generate the bid package", error);
       setPdfError("Could not generate the PDF. Please try again.");
@@ -1463,14 +1466,25 @@ export function BidSubmissionBuilder() {
         </div>
       </Container>
 
-      {pdfView && (
+      {pdfSections.length > 0 && (() => {
+        const orderedSections =
+          data.mode === "jv"
+            ? [
+                ...pdfSections.filter((s) => s.key === "jv-agreement-poa"),
+                ...pdfSections.filter((s) => s.key === "loa"),
+                ...pdfSections.filter((s) => s.key.startsWith("partner-")),
+              ]
+            : pdfSections;
+        const active =
+          orderedSections.find((s) => s.key === activePdfKey) ?? orderedSections[0];
+        return (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-8"
           role="presentation"
         >
           <div
             className="absolute inset-0 bg-navy-950/80 backdrop-blur-sm"
-            onClick={() => setPdfView(null)}
+            onClick={() => { setPdfSections([]); setActivePdfKey(null); }}
             aria-hidden="true"
           />
           <div
@@ -1479,7 +1493,7 @@ export function BidSubmissionBuilder() {
             aria-labelledby="bid-pdf-title"
             className="relative flex h-full max-h-[920px] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-float"
           >
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line px-5 py-4 sm:px-7">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line px-5 py-4 sm:px-7">
               <div>
                 <h3
                   id="bid-pdf-title"
@@ -1488,23 +1502,26 @@ export function BidSubmissionBuilder() {
                   Bid submission package
                 </h3>
                 <p className="mt-1 text-xs text-muted sm:text-sm">
-                  Review the package below. Download it only when you are ready
-                  to check or submit it.
+                  {data.mode === "jv"
+                    ? "Download the JV PDFs separately. Select a section to preview it."
+                    : "Review the package below. Download it only when you are ready to check or submit it."}
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <a
-                  href={pdfView.url}
-                  download={pdfView.filename}
-                  className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-navy-800"
-                >
-                  <Download aria-hidden="true" className="h-3.5 w-3.5" />
-                  Download PDF
-                </a>
+                {active && data.mode !== "jv" && (
+                  <a
+                    href={active.url}
+                    download={active.filename}
+                    className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-navy-800"
+                  >
+                    <Download aria-hidden="true" className="h-3.5 w-3.5" />
+                    Download PDF
+                  </a>
+                )}
                 <button
                   ref={closeButtonRef}
                   type="button"
-                  onClick={() => setPdfView(null)}
+                  onClick={() => { setPdfSections([]); setActivePdfKey(null); }}
                   aria-label="Close PDF preview"
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-gold-500 hover:text-ink"
                 >
@@ -1512,14 +1529,53 @@ export function BidSubmissionBuilder() {
                 </button>
               </div>
             </div>
-            <iframe
-              src={pdfView.url}
-              title="Bid submission package PDF"
-              className="min-h-0 w-full flex-1 border-0 bg-navy-950"
-            />
+
+            {data.mode === "jv" && (
+              <div className="border-b border-line bg-cream/60 px-5 py-4 sm:px-7">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Download PDFs</p>
+                <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                  {orderedSections.map((section, index) => {
+                    const isActive = section.key === active?.key;
+                    const labelPrefix = section.key === "jv-agreement-poa" ? "1) " : section.key === "loa" ? "2) " : `3.${index - 1}) `;
+                    return (
+                      <div
+                        key={section.key}
+                        className={`rounded-xl border px-3 py-3 ${isActive ? "border-gold-500 bg-surface" : "border-line bg-surface/70"}`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setActivePdfKey(section.key)}
+                          className="text-left"
+                        >
+                          <p className="text-sm font-semibold text-ink">{labelPrefix}{section.label}</p>
+                          <p className="mt-1 text-[11px] text-muted">{isActive ? "Previewing" : "Click to preview"}</p>
+                        </button>
+                        <a
+                          href={section.url}
+                          download={section.filename}
+                          className="mt-3 inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-gold-500"
+                        >
+                          <Download aria-hidden="true" className="h-3.5 w-3.5" />
+                          Download
+                        </a>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {active && (
+              <iframe
+                src={active.url}
+                title={`${active.label} PDF`}
+                className="min-h-0 w-full flex-1 border-0 bg-navy-950"
+              />
+            )}
           </div>
         </div>
-      )}
+        );
+      })()}
     </>
   );
 }
