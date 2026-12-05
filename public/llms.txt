@@ -23,7 +23,7 @@ Canonical URL: https://www.sapkotasujan.com.np/
 - Blog: https://www.sapkotasujan.com.np/blog
 - Resources: https://www.sapkotasujan.com.np/resources
 - Tools: https://www.sapkotasujan.com.np/tools
-- Average Bid Calculator: https://www.sapkotasujan.com.np/average-bid-calculator
+- Average Bid Calculator: https://www.sapkotasujan.com.np/tools/average-bid-calculator
 - Contact: https://www.sapkotasujan.com.np/contact
 
 ## Contact

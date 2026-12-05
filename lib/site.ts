@@ -76,7 +76,7 @@ export const footerNav: NavItem[] = [
   { label: "Procurement Training", href: "/services/procurement-training" },
   { label: "Contact", href: "/contact" },
   { label: "Resources", href: "/resources" },
-  { label: "Average Bid Calculator", href: "/average-bid-calculator" },
+  { label: "Average Bid Calculator", href: "/tools/average-bid-calculator" },
 ];
 
 export const officialSources: { label: string; href: string; note: string }[] = [

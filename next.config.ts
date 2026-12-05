@@ -43,6 +43,16 @@ const nextConfig: NextConfig = {
         destination: "/blog",
         permanent: true,
       },
+      {
+        source: "/average-bid-calculator",
+        destination: "/tools/average-bid-calculator",
+        permanent: true,
+      },
+      {
+        source: "/bid-submission-document",
+        destination: "/tools/bid-submission-document",
+        permanent: true,
+      },
     ];
   },
   async headers() {

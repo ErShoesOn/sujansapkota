@@ -12,7 +12,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata: Metadata = createMetadata({
   title: "Tools | Public Procurement Nepal",
   description:
-    "Practical public procurement tools for Nepal, including live Bolpatra tender search and the average bid calculator with the 30% low-bid check.",
+    "Practical public procurement tools for Nepal, including the Bid Submission Document builder, live Bolpatra tender search and the average bid calculator with the 30% low-bid check.",
   path: "/tools",
 });
 
@@ -29,11 +29,19 @@ type Tool = {
 const tools: Tool[] = [
   {
     slug: "average-bid-calculator",
-    href: "/average-bid-calculator",
+    href: "/tools/average-bid-calculator",
     title: "Average Bid Calculator",
     summary:
       "Apply Nepal's 30% low-bid rule and the engineer's estimate check, then find the responsive-bid average and winner.",
     scope: ["30% low-bid check", "Above-estimate rejection", "PDF result"],
+  },
+  {
+    slug: "bid-submission-document",
+    href: "/tools/bid-submission-document",
+    title: "Bid Submission Document",
+    summary:
+      "Prepare a Single Stage Single Envelope (1S1E) bid package for a single firm or a JV and export one merged PDF. Your draft stays in this browser.",
+    scope: ["Single firm or JV", "Single merged PDF", "Browser-only draft"],
   },
   {
     slug: "tender-search",
@@ -57,6 +65,11 @@ const toolFaqs = [
     question: "How does the average bid calculator work?",
     answer:
       "Enter the engineer's estimate and the submitted bid prices. The tool rejects bids above the estimate and bids more than 30% below it, averages only the remaining responsive bids, and treats the bid closest to that average as the winner. Identical closest bids are flagged as a tie.",
+  },
+  {
+    question: "What does the Bid Submission Document tool prepare?",
+    answer:
+      "For a single firm it prepares the fixed Single Stage Single Envelope (1S1E) set: Letter of Bid, Power of Attorney, Declaration by the Bidder, Form LIT-1 for pending litigation and Form ELI-3 for running contracts. For a JV it also includes the JV Agreement, JV Power of Attorney, and separate company forms for each partner. It exports one merged PDF and keeps the draft in your browser.",
   },
   {
     question: "Does using a tool guarantee a tender award?",
