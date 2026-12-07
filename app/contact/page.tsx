@@ -56,7 +56,9 @@ export default function ContactPage() {
 
   const starterMessage =
     "Hello Er Sujan Sapkota, I would like to discuss a public procurement or tender question.";
-  const whatsappChatUrl = `${whatsappUrl}${whatsappUrl.includes("?") ? "&" : "?"}text=${encodeURIComponent(starterMessage)}`;
+  const whatsappChatUrl = whatsappUrl.includes("chat.whatsapp.com")
+    ? whatsappUrl
+    : `${whatsappUrl}${whatsappUrl.includes("?") ? "&" : "?"}text=${encodeURIComponent(starterMessage)}`;
 
   const contactRows = [
     { icon: Phone, label: "Phone", value: phoneDisplay, href: phoneUrl },
@@ -116,7 +118,7 @@ export default function ContactPage() {
                 </Button>
               </div>
               <p className="mt-3 text-xs text-muted">
-                Opens WhatsApp with a starter message. Add your details before sending.
+                Opens WhatsApp. Share your tender reference and question after joining.
               </p>
 
               <div className="mt-12 border-t border-line pt-10">

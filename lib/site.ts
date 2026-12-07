@@ -24,6 +24,10 @@ const tiktokUrl =
   process.env.NEXT_PUBLIC_TIKTOK_URL?.trim() ||
   "https://www.tiktok.com/@learnwithsujanyt";
 
+const whatsappGroupUrl =
+  process.env.NEXT_PUBLIC_WHATSAPP_GROUP_URL?.trim() ||
+  "https://chat.whatsapp.com/GbLxuZSOtLC3Ngn9h5Jw4I";
+
 function formatPhone(digits: string) {
   if (digits.startsWith("977") && digits.length === 13) {
     const national = digits.slice(3);
@@ -48,11 +52,12 @@ export const site = {
   youtubeUrl,
   facebookUrl,
   tiktokUrl,
+  whatsappGroupUrl,
   contact: {
     phoneDisplay: formatPhone(phoneDigits),
     phoneUrl: `tel:+${phoneDigits}`,
     whatsappDisplay: formatPhone(whatsappDigits),
-    whatsappUrl: `https://wa.me/${whatsappDigits}`,
+    whatsappUrl: whatsappGroupUrl,
     email: contactEmail,
   },
 };

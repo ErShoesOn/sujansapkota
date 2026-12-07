@@ -12,7 +12,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata: Metadata = createMetadata({
   title: "Tools | Public Procurement Nepal",
   description:
-    "Practical public procurement tools for Nepal, including the Bid Submission Document builder, live Bolpatra tender search and the average bid calculator with the 30% low-bid check.",
+    "Practical public procurement tools for Nepal, including the Bid Submission Document builder, bid capacity calculator, live Bolpatra tender search and the average bid calculator with the 30% low-bid check.",
   path: "/tools",
 });
 
@@ -53,10 +53,11 @@ const tools: Tool[] = [
   },
   {
     slug: "bid-capacity-calculator",
+    href: "/tools/bid-capacity-calculator",
     title: "Bid Capacity Calculator",
     summary:
-      "This tool is being prepared. Its link will be enabled when the calculator is ready.",
-    scope: ["Coming soon"],
+      "Calculate bid capacity using A (average annual construction turnover) and B (existing commitments). Supports single entity and JV requirement checks.",
+    scope: ["A × 5 − B", "Single or JV", "Commitment (B) check"],
   },
 ];
 
@@ -70,6 +71,11 @@ const toolFaqs = [
     question: "What does the Bid Submission Document tool prepare?",
     answer:
       "For a single firm it prepares the fixed Single Stage Single Envelope (1S1E) set: Letter of Bid, Power of Attorney, Declaration by the Bidder, Form LIT-1 for pending litigation and Form ELI-3 for running contracts. For a JV it also includes the JV Agreement, JV Power of Attorney, and separate company forms for each partner. It exports one merged PDF and keeps the draft in your browser.",
+  },
+  {
+    question: "How does the bid capacity calculator work?",
+    answer:
+      "Enter the required bid capacity, invitation date, turnover (A), and ongoing commitments (B). The tool calculates Bid Capacity = (5 × A) − B and checks the result for a single entity or JV (combined, 40%, and 25% rules).",
   },
   {
     question: "Does using a tool guarantee a tender award?",

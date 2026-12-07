@@ -41,8 +41,8 @@ export function Hero() {
             <Button href="/contact" variant="gold">
               Call or WhatsApp
             </Button>
-            <Button href="/blog" variant="light">
-              Explore Procurement Resources
+            <Button href="/tools" variant="light">
+              Use Free Tools
             </Button>
           </div>
         </div>
