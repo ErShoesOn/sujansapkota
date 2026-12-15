@@ -5,7 +5,6 @@ import {
   formatNprAmount,
   formatShortUsDate,
   formatWitnessDate,
-  litigationYears,
   todayIso,
   type BidSubmissionData,
   type JVPartner,
@@ -786,80 +785,7 @@ async function createBidSubmissionPdfBlob(
   simpleSignature(y + 30);
 
   // -------------------------------------------------------------------------
-  // Page 4 - Form LIT-1
-  // -------------------------------------------------------------------------
-  newPage();
-  y = drawLetterhead();
-  y += 1;
-  y = centered("Form LIT - 1: PENDING LITIGATION", y, 10);
-  dateAtTop(y + 2);
-
-  y += 8;
-  doc.setFont("times", "normal");
-  doc.setFontSize(9);
-  doc.setTextColor(...BLACK);
-  doc.text("To,", MARGIN, y);
-  y += 5;
-  y = paragraph(cleanValue(data.procuringEntity), y, { size: 9, bold: true });
-
-  y += 7;
-  y = richParagraph(
-    [
-      { text: "Ref: Contract Identification No.: " },
-      { text: cleanValue(data.ifbNo), bold: true },
-      { text: "; " },
-      { text: cleanValue(data.contractName), bold: true },
-    ],
-    y,
-    { size: 9 },
-  );
-
-  y += 8;
-  y = paragraph("Pending Litigation", y, { size: 9.5, bold: true });
-  y += 1;
-  y = paragraph(
-    data.litigationStatus === "none"
-      ? "No pending litigation in accordance with Criteria 2.2 of Section III (Evaluation and Qualification Criteria)"
-      : "Pending litigation in accordance with Criteria 2.2 of Section III (Evaluation and Qualification Criteria)",
-    y,
-    { size: 9 },
-  );
-
-  y += 4;
-  const litigationBody =
-    data.litigationStatus === "none"
-      ? litigationYears().map((year) => [year, "NONE", "NONE", "NONE"])
-      : data.litigationRows.length > 0
-        ? data.litigationRows.map((row) => [
-            blankValue(row.year),
-            blankValue(row.matter),
-            blankValue(row.claimValue),
-            blankValue(row.netWorthPercent),
-          ])
-        : [["", "", "", ""]];
-
-  y = drawTable(
-    y,
-    [
-      "Year",
-      "Matter in Dispute",
-      "Value of Pending Claim in NRS",
-      "Value of Pending Claim as a Percentage on Net Worth",
-    ],
-    litigationBody,
-    {
-      0: { cellWidth: 18, halign: "center" },
-      1: { cellWidth: 65 },
-      2: { cellWidth: 45, halign: "right" },
-      3: { cellWidth: 59, halign: "right" },
-    },
-    { fontSize: 7.8, headFontSize: 6.8 },
-  );
-
-  simpleSignature(y + 30);
-
-  // -------------------------------------------------------------------------
-  // Page 5 - Form ELI-3
+  // Form ELI-3
   // -------------------------------------------------------------------------
   newPage();
   y = drawLetterhead();
@@ -1319,39 +1245,6 @@ async function createBidSubmissionPdfBlob(
       y = paragraph("We further conform that we have indicated price in schedule of rates, considering detailed description of items given in schedule of rates. We confirm that rate quoted by us included price for all works/activities/supply etc. As mention in item description in the item in schedule of rates (with detailed item description) which has been issued to us in hard copy of schedule of rates.", y, { size: 9 });
       y += 6;
       y = paragraph("Moreover, We would like to declare ourselves that our Firm has never been declared as not ineligible for the procurement proceedings, do not have any conflicts of self interest in the proposed procurement proceedings and we have not been punished by any authority in the related profession or business till date.", y, { size: 9 });
-      simpleSignature(y + 30, signProfile);
-
-      // LIT-1
-      newPage();
-      y = drawLetterhead(profile);
-      y += 1;
-      y = centered("Form LIT - 1: PENDING LITIGATION", y, 10);
-      dateAtTop(y + 2);
-      y += 8;
-      doc.setFont("times", "normal");
-      doc.setFontSize(9);
-      doc.setTextColor(...BLACK);
-      doc.text("To,", MARGIN, y);
-      y += 5;
-      y = paragraph(cleanValue(data.procuringEntity), y, { size: 9, bold: true });
-      y += 7;
-      y = richParagraph([
-        { text: "Ref: Contract Identification No.: " },
-        { text: cleanValue(data.ifbNo), bold: true },
-        { text: "; " },
-        { text: cleanValue(data.contractName), bold: true },
-      ], y, { size: 9 });
-      y += 8;
-      y = paragraph("Pending Litigation", y, { size: 9.5, bold: true });
-      y += 1;
-      y = paragraph(partner.litigationStatus === "none" ? "No pending litigation in accordance with Criteria 2.2 of Section III (Evaluation and Qualification Criteria)" : "Pending litigation in accordance with Criteria 2.2 of Section III (Evaluation and Qualification Criteria)", y, { size: 9 });
-      y += 4;
-      const litigationBody = partner.litigationStatus === "none"
-        ? litigationYears().map((year) => [year, "NONE", "NONE", "NONE"])
-        : partner.litigationRows.length > 0
-          ? partner.litigationRows.map((row) => [blankValue(row.year), blankValue(row.matter), blankValue(row.claimValue), blankValue(row.netWorthPercent)])
-          : [["", "", "", ""]];
-      y = drawTable(y, ["Year", "Matter in Dispute", "Value of Pending Claim in NRS", "Value of Pending Claim as a Percentage on Net Worth"], litigationBody, { 0: { cellWidth: 18, halign: "center" }, 1: { cellWidth: 65 }, 2: { cellWidth: 45, halign: "right" }, 3: { cellWidth: 59, halign: "right" } }, { fontSize: 7.8, headFontSize: 6.8 });
       simpleSignature(y + 30, signProfile);
 
       // ELI-3

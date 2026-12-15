@@ -474,13 +474,6 @@ export function missingBidFields(data: BidSubmissionData) {
   }
 
   if (data.mode === "single") {
-    if (data.litigationStatus === "pending") {
-      data.litigationRows.forEach((row, index) => {
-        if (!hasText(row.year) && !hasText(row.matter) && !hasText(row.claimValue)) {
-          missing.push(`Litigation row ${index + 1}`);
-        }
-      });
-    }
     if (data.runningContractsStatus === "listed") {
       data.runningContracts.forEach((row, index) => {
         if (!hasText(row.contractId) && !hasText(row.officeName)) {
@@ -490,13 +483,6 @@ export function missingBidFields(data: BidSubmissionData) {
     }
   } else {
     data.partners.forEach((partner, index) => {
-      if (partner.litigationStatus === "pending") {
-        partner.litigationRows.forEach((row, rowIndex) => {
-          if (!hasText(row.year) && !hasText(row.matter) && !hasText(row.claimValue)) {
-            missing.push(`Partner ${index + 1} litigation row ${rowIndex + 1}`);
-          }
-        });
-      }
       if (partner.runningContractsStatus === "listed") {
         partner.runningContracts.forEach((row, rowIndex) => {
           if (!hasText(row.contractId) && !hasText(row.officeName)) {

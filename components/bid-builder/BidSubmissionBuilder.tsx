@@ -66,7 +66,6 @@ const singlePackageItems = [
   "Letter of Bid",
   "Power of Attorney",
   "Declaration by the Bidder",
-  "Form LIT-1: Pending Litigation",
   "Form ELI-3: Bidder's Running Contracts",
 ];
 
@@ -602,7 +601,6 @@ export function BidSubmissionBuilder() {
           "JV Power of Attorney",
           "Per partner: Power of Attorney",
           "Per partner: Declaration by the Bidder",
-          "Per partner: Form LIT-1: Pending Litigation",
           "Per partner: Form ELI-3: Bidder's Running Contracts",
         ]
       : singlePackageItems;
@@ -849,7 +847,7 @@ export function BidSubmissionBuilder() {
                       <div className="space-y-4">
                         <div className="rounded-xl border border-line bg-cream p-4">
                           <p className="text-sm font-semibold text-ink">JV partners</p>
-                          <p className="mt-1 text-xs leading-relaxed text-muted">Add each partner firm (maximum {MAX_JV_PARTNERS}). The tool generates separate POA, Declaration, LIT-1, and ELI-3 for every partner.</p>
+                          <p className="mt-1 text-xs leading-relaxed text-muted">Add each partner firm (maximum {MAX_JV_PARTNERS}). The tool generates separate POA, Declaration, and ELI-3 for every partner.</p>
                         </div>
                         {data.partners.map((partner, index) => {
                           const role = jvPartnerRoleLabel(index);
@@ -1178,34 +1176,6 @@ export function BidSubmissionBuilder() {
                     {data.mode !== "jv" ? (
                       <>
                         <div className="rounded-xl border border-line bg-surface p-4">
-                          <Field label="Pending litigation" hint="If none, Form LIT-1 prints NONE for the last five years.">
-                            <select value={data.litigationStatus} onChange={(event) => setLitigationStatus(event.target.value as BidSubmissionData["litigationStatus"])} className={inputClass}>
-                              <option value="none">No pending litigation</option>
-                              <option value="pending">Pending litigation</option>
-                            </select>
-                          </Field>
-                          {data.litigationStatus === "pending" && (
-                            <div className="mt-4 space-y-3">
-                              {data.litigationRows.map((row, index) => (
-                                <div key={row.id} className="rounded-lg border border-line bg-cream p-3">
-                                  <div className="mb-3 flex items-center justify-between gap-3">
-                                    <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Case {index + 1}</p>
-                                    <button type="button" onClick={() => removeLitigationRow(row.id)} className="text-xs font-semibold text-muted transition-colors hover:text-ink">Remove</button>
-                                  </div>
-                                  <div className="grid gap-3 sm:grid-cols-2">
-                                    <Field label="Year"><input type="text" value={row.year} onChange={(e) => updateLitigationRow(row.id, "year", e.target.value)} className={inputClass} /></Field>
-                                    <Field label="Matter in dispute"><input type="text" value={row.matter} onChange={(e) => updateLitigationRow(row.id, "matter", e.target.value)} className={inputClass} /></Field>
-                                    <Field label="Claim value (NPR)"><input type="text" value={row.claimValue} onChange={(e) => updateLitigationRow(row.id, "claimValue", e.target.value)} className={inputClass} /></Field>
-                                    <Field label="% of net worth"><input type="text" value={row.netWorthPercent} onChange={(e) => updateLitigationRow(row.id, "netWorthPercent", e.target.value)} className={inputClass} /></Field>
-                                  </div>
-                                </div>
-                              ))}
-                              <button type="button" onClick={addLitigationRow} className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-line bg-surface px-3 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-gold-500"><Plus aria-hidden="true" className="h-4 w-4" />Add litigation case</button>
-                            </div>
-                          )}
-                        </div>
-
-                        <div className="rounded-xl border border-line bg-surface p-4">
                           <Field label="Running contracts" hint="Form ELI-3 lists contracts that are still running. Maximum 5.">
                             <select value={data.runningContractsStatus} onChange={(event) => setRunningContractsStatus(event.target.value as BidSubmissionData["runningContractsStatus"])} className={inputClass}>
                               <option value="none">No running contracts</option>
@@ -1238,36 +1208,13 @@ export function BidSubmissionBuilder() {
                     ) : (
                       <div className="space-y-4">
                         <div className="rounded-xl border border-line bg-cream p-4">
-                          <p className="text-sm font-semibold text-ink">Per-partner litigation and running contracts</p>
-                          <p className="mt-1 text-xs leading-relaxed text-muted">Each JV partner gets a separate LIT-1 and ELI-3 form in the generated PDF.</p>
+                          <p className="text-sm font-semibold text-ink">Per-partner running contracts</p>
+                          <p className="mt-1 text-xs leading-relaxed text-muted">Each JV partner gets a separate ELI-3 form in the generated PDF.</p>
                         </div>
                         {data.partners.map((partner, index) => (
                           <div key={partner.id} className="rounded-xl border border-line bg-surface p-4">
                             <p className="text-sm font-semibold text-ink">{jvPartnerRoleLabel(index)}: {partner.companyName || partner.shortName || jvPartnerRoleLabel(index)}</p>
                             <div className="mt-4 space-y-4">
-                              <Field label="Pending litigation" hint="If none, Form LIT-1 prints NONE for the last five years.">
-                                <select value={partner.litigationStatus} onChange={(e) => setPartnerLitigationStatus(partner.id, e.target.value as JVPartner["litigationStatus"])} className={inputClass}>
-                                  <option value="none">No pending litigation</option>
-                                  <option value="pending">Pending litigation</option>
-                                </select>
-                              </Field>
-                              {partner.litigationStatus === "pending" && (
-                                <div className="space-y-3">
-                                  {partner.litigationRows.map((row, rowIndex) => (
-                                    <div key={row.id} className="rounded-lg border border-line bg-cream p-3">
-                                      <div className="mb-2 flex items-center justify-between gap-3"><p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Case {rowIndex + 1}</p><button type="button" onClick={() => removePartnerLitigationRow(partner.id, row.id)} className="text-xs font-semibold text-muted transition-colors hover:text-ink">Remove</button></div>
-                                      <div className="grid gap-3 sm:grid-cols-2">
-                                        <Field label="Year"><input type="text" value={row.year} onChange={(e) => updatePartnerLitigationRow(partner.id, row.id, "year", e.target.value)} className={inputClass} /></Field>
-                                        <Field label="Matter in dispute"><input type="text" value={row.matter} onChange={(e) => updatePartnerLitigationRow(partner.id, row.id, "matter", e.target.value)} className={inputClass} /></Field>
-                                        <Field label="Claim value (NPR)"><input type="text" value={row.claimValue} onChange={(e) => updatePartnerLitigationRow(partner.id, row.id, "claimValue", e.target.value)} className={inputClass} /></Field>
-                                        <Field label="% of net worth"><input type="text" value={row.netWorthPercent} onChange={(e) => updatePartnerLitigationRow(partner.id, row.id, "netWorthPercent", e.target.value)} className={inputClass} /></Field>
-                                      </div>
-                                    </div>
-                                  ))}
-                                  <button type="button" onClick={() => addPartnerLitigationRow(partner.id)} className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-line bg-surface px-3 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-gold-500"><Plus aria-hidden="true" className="h-4 w-4" />Add litigation case</button>
-                                </div>
-                              )}
-
                               <Field label="Running contracts" hint="Form ELI-3 lists contracts that are still running. Maximum 5.">
                                 <select value={partner.runningContractsStatus} onChange={(e) => setPartnerRunningStatus(partner.id, e.target.value as JVPartner["runningContractsStatus"])} className={inputClass}>
                                   <option value="none">No running contracts</option>
