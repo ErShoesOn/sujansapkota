@@ -22,11 +22,11 @@ references:
 
 ## Representative Authorization र Power of Attorney (POA) एकै हुन्?
 
-आजभोली धेरै साथीहरूले सोध्ने प्रश्न यही हो: "Bidder Account बनाउँदा गरिएको Representative Authorization र ठेक्का हाल्ने बेला मागिने Power of Attorney (POA) एकै हुन्? तेही Representative Authorization लिंक गरे हुन्छ?"
+मलाई आजभोली अधिकांश साथीहरुले सोध्ने प्रश्न भनेको हामीले Bidder Account बनाउदाको Representative Authorization र ठेक्का हाल्ने बेला मागिने Power of Attorney(POA) एकै हुन्? तेही Representative Authorization लिंक गरे हुन्छ?
 
-**छोटो उत्तर: होइन।** यी दुई फरक कागजात हुन्, र दुवैको प्रयोग पनि फरक परिस्थितिमा हुन्छ।
+**मेरो उत्तर हुन्छ: होइन/हुँदैन।** यी दुई फरक कागजात हुन्, र दुवैको प्रयोग पनि फरक परिस्थितिमा हुन्छ।
 
-दुवै छुट्याउन सजिलो तरीका यही हो: पहिले यी दुई के हुन् भनेर बुझ्ने, त्यसपछि फरक आफैं स्पष्ट हुन्छ।
+किन होइन/ हुँदैन भनेर बुझ्नु भन्दा पहिला हामीले यो Representative Authorization र Power of Attorney(POA) के हो भनेर बुझ्नु जरुरी छ । यो दुई चिज के हुन् भनेर बुझियो भने हाम्रो प्रश्नको जवाफ पनि यसैमा हुन्छ ।
 
 ## Representative Authorization के हो?
 

@@ -70,7 +70,7 @@ const toolFaqs = [
   {
     question: "What does the Bid Submission Document tool prepare?",
     answer:
-      "For a single firm it prepares the fixed Single Stage Single Envelope (1S1E) set: Letter of Bid, Power of Attorney, Declaration by the Bidder and Form ELI-3 for running contracts. For a JV it also includes the JV Agreement, JV Power of Attorney, and separate company forms for each partner. It exports the documents as PDF and keeps the draft in your browser.",
+      "For a single firm it prepares the fixed Single Stage Single Envelope (1S1E) set: Letter of Bid, Power of Attorney, Declaration by the Bidder, Form ELI-1 and Form ELI-3 for running contracts. For a JV it exports grouped PDFs: Letter of Bid, JV Agreement and JV POA, one document per partner, and combined ELI Forms. The draft stays in your browser.",
   },
   {
     question: "How does the bid capacity calculator work?",

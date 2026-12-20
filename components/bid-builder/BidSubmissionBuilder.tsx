@@ -66,6 +66,7 @@ const singlePackageItems = [
   "Letter of Bid",
   "Power of Attorney",
   "Declaration by the Bidder",
+  "Form ELI-1: Bidder's Information",
   "Form ELI-3: Bidder's Running Contracts",
 ];
 
@@ -596,12 +597,12 @@ export function BidSubmissionBuilder() {
   const packageItems =
     data.mode === "jv"
       ? [
-          "Letter of Bid (JV letterhead)",
-          "JV Agreement",
-          "JV Power of Attorney",
-          "Per partner: Power of Attorney",
-          "Per partner: Declaration by the Bidder",
-          "Per partner: Form ELI-3: Bidder's Running Contracts",
+          "Letter of Bid",
+          "JV Agreement and JV POA",
+          "Lead Partner Document",
+          "Sub Partner Document",
+          ...(data.partners.length > 2 ? ["Third Partner Document"] : []),
+          "ELI Forms",
         ]
       : singlePackageItems;
 
@@ -728,22 +729,6 @@ export function BidSubmissionBuilder() {
                           className={inputClass}
                         />
                       </Field>
-                      {data.mode !== "jv" && (
-                        <Field
-                          label="Contractor's representative"
-                          hint="Required. The person named in clause (p) of the Letter of Bid."
-                        >
-                          <input
-                            type="text"
-                            value={data.contractorRepresentative}
-                            onChange={(event) =>
-                              update("contractorRepresentative", event.target.value)
-                            }
-                            placeholder="Full name"
-                            className={inputClass}
-                          />
-                        </Field>
-                      )}
                     </div>
 
 
@@ -816,7 +801,20 @@ export function BidSubmissionBuilder() {
                           </Field>
                         </div>
                         <div className="grid gap-5 sm:grid-cols-2">
-                          <Field label="Authorized signatory" hint="Signs the Letter of Bid and Declaration.">
+                          <Field label="Country of constitution" hint="Used in Form ELI-1.">
+                            <input type="text" value={data.bidderCountry} onChange={(event) => update("bidderCountry", event.target.value)} placeholder="Nepal" className={inputClass} />
+                          </Field>
+                          <Field label="Year of constitution" hint="Used in Form ELI-1.">
+                            <input type="text" value={data.bidderConstitutionYear} onChange={(event) => update("bidderConstitutionYear", event.target.value)} placeholder="e.g. 2019" className={inputClass} />
+                          </Field>
+                        </div>
+                        <div className="grid gap-5 sm:grid-cols-2">
+                          <Field label="Fax (optional)" hint="Printed in the authorized representative block.">
+                            <input type="text" value={data.bidderFax} onChange={(event) => update("bidderFax", event.target.value)} placeholder="Fax number" className={inputClass} />
+                          </Field>
+                        </div>
+                        <div className="grid gap-5 sm:grid-cols-2">
+                          <Field label="POA holder" hint="Signs the Letter of Bid, Power of Attorney and Declaration.">
                             <input type="text" value={data.signatoryName} onChange={(event) => update("signatoryName", event.target.value)} placeholder="Full name" className={inputClass} />
                           </Field>
                           <Field label="Signatory designation">
@@ -847,7 +845,7 @@ export function BidSubmissionBuilder() {
                       <div className="space-y-4">
                         <div className="rounded-xl border border-line bg-cream p-4">
                           <p className="text-sm font-semibold text-ink">JV partners</p>
-                          <p className="mt-1 text-xs leading-relaxed text-muted">Add each partner firm (maximum {MAX_JV_PARTNERS}). The tool generates separate POA, Declaration, and ELI-3 for every partner.</p>
+                          <p className="mt-1 text-xs leading-relaxed text-muted">Add each partner firm (maximum {MAX_JV_PARTNERS}). The tool generates one document per partner (POA + Declaration) and one combined ELI Forms PDF with ELI-1, ELI-2 and ELI-3.</p>
                         </div>
                         {data.partners.map((partner, index) => {
                           const role = jvPartnerRoleLabel(index);
@@ -864,9 +862,12 @@ export function BidSubmissionBuilder() {
                               <Field label="Participation %"><input type="text" value={partner.participationPercent} onChange={(e) => updatePartner(partner.id, "participationPercent", e.target.value)} placeholder="e.g. 51" className={inputClass} /></Field>
                               <Field label="Registration no."><input type="text" value={partner.registrationNo} onChange={(e) => updatePartner(partner.id, "registrationNo", e.target.value)} className={inputClass} /></Field>
                               <Field label="PAN/VAT"><input type="text" value={partner.panNo} onChange={(e) => updatePartner(partner.id, "panNo", e.target.value)} className={inputClass} /></Field>
+                              <Field label="Country of constitution" hint="Used in ELI-1 and ELI-2."><input type="text" value={partner.country} onChange={(e) => updatePartner(partner.id, "country", e.target.value)} className={inputClass} /></Field>
+                              <Field label="Year of constitution" hint="Used in ELI-1 and ELI-2."><input type="text" value={partner.constitutionYear} onChange={(e) => updatePartner(partner.id, "constitutionYear", e.target.value)} placeholder="e.g. 2019" className={inputClass} /></Field>
                               <Field label="Phone"><input type="text" value={partner.phone} onChange={(e) => updatePartner(partner.id, "phone", e.target.value)} className={inputClass} /></Field>
                               <Field label="Email"><input type="email" value={partner.email} onChange={(e) => updatePartner(partner.id, "email", e.target.value)} className={inputClass} /></Field>
-                              <Field label="Authorized signatory (POA holder)"><input type="text" value={partner.signatoryName} onChange={(e) => updatePartner(partner.id, "signatoryName", e.target.value)} className={inputClass} /></Field>
+                              <Field label="Fax (optional)" hint="Used in the ELI representative block."><input type="text" value={partner.fax} onChange={(e) => updatePartner(partner.id, "fax", e.target.value)} className={inputClass} /></Field>
+                              <Field label="POA holder"><input type="text" value={partner.signatoryName} onChange={(e) => updatePartner(partner.id, "signatoryName", e.target.value)} className={inputClass} /></Field>
                               <Field label="Signatory designation"><input type="text" value={partner.signatoryDesignation} onChange={(e) => updatePartner(partner.id, "signatoryDesignation", e.target.value)} className={inputClass} /></Field>
                             </div>
                             <div className="mt-4 rounded-lg border border-line bg-cream p-3">
@@ -939,13 +940,41 @@ export function BidSubmissionBuilder() {
                               </select>
                               <input type="text" value={data.jvAddress} onChange={(e) => update("jvAddress", e.target.value)} placeholder="JV address" className={cn(inputClass, "mt-2")} />
                             </Field>
-                            <Field label="JV phone">
-                              <input type="text" value={data.jvPhone} onChange={(e) => update("jvPhone", e.target.value)} placeholder="Phone" className={inputClass} />
+                            <Field label="JV phone" hint="Select a partner phone number or type manually.">
+                              <select
+                                value={data.partners.some((p) => p.phone && p.phone === data.jvPhone) ? data.jvPhone : ""}
+                                onChange={(e) => update("jvPhone", e.target.value)}
+                                className={inputClass}
+                              >
+                                <option value="">Select partner phone</option>
+                                {data.partners.map((partner, index) => (
+                                  partner.phone.trim() ? (
+                                    <option key={partner.id} value={partner.phone}>
+                                      {jvPartnerRoleLabel(index)}: {partner.phone}
+                                    </option>
+                                  ) : null
+                                ))}
+                              </select>
+                              <input type="text" value={data.jvPhone} onChange={(e) => update("jvPhone", e.target.value)} placeholder="JV phone" className={cn(inputClass, "mt-2")} />
                             </Field>
-                            <Field label="JV email">
-                              <input type="email" value={data.jvEmail} onChange={(e) => update("jvEmail", e.target.value)} placeholder="Email" className={inputClass} />
+                            <Field label="JV email" hint="Select a partner email address or type manually.">
+                              <select
+                                value={data.partners.some((p) => p.email && p.email === data.jvEmail) ? data.jvEmail : ""}
+                                onChange={(e) => update("jvEmail", e.target.value)}
+                                className={inputClass}
+                              >
+                                <option value="">Select partner email</option>
+                                {data.partners.map((partner, index) => (
+                                  partner.email.trim() ? (
+                                    <option key={partner.id} value={partner.email}>
+                                      {jvPartnerRoleLabel(index)}: {partner.email}
+                                    </option>
+                                  ) : null
+                                ))}
+                              </select>
+                              <input type="email" value={data.jvEmail} onChange={(e) => update("jvEmail", e.target.value)} placeholder="JV email" className={cn(inputClass, "mt-2")} />
                             </Field>
-                            <Field label="Authorized representative (JV)" hint="Select any one POA holder/signatory from the JV partners. Designation: JV Representative.">
+                            <Field label="POA holder (JV)" hint="Select any one POA holder from the JV partners. Designation: JV Representative.">
                               <select
                                 value={data.jvRepresentativePartnerId}
                                 onChange={(e) => {
@@ -967,7 +996,7 @@ export function BidSubmissionBuilder() {
                               >
                                 <option value="">Select representative</option>
                                 {data.partners.map((partner, index) => {
-                                  const name = partner.signatoryName.trim() || "(Signatory not set)";
+                                  const name = partner.signatoryName.trim() || "(POA holder not set)";
                                   const company = partner.companyName.trim() || jvPartnerRoleLabel(index);
                                   return (
                                     <option key={partner.id} value={partner.id}>
@@ -1209,7 +1238,7 @@ export function BidSubmissionBuilder() {
                       <div className="space-y-4">
                         <div className="rounded-xl border border-line bg-cream p-4">
                           <p className="text-sm font-semibold text-ink">Per-partner running contracts</p>
-                          <p className="mt-1 text-xs leading-relaxed text-muted">Each JV partner gets a separate ELI-3 form in the generated PDF.</p>
+                          <p className="mt-1 text-xs leading-relaxed text-muted">ELI Forms are generated together: ELI-1, a single-page ELI-2 sheet listing all partners, and ELI-3 for each partner.</p>
                         </div>
                         {data.partners.map((partner, index) => (
                           <div key={partner.id} className="rounded-xl border border-line bg-surface p-4">
@@ -1414,16 +1443,8 @@ export function BidSubmissionBuilder() {
       </Container>
 
       {pdfSections.length > 0 && (() => {
-        const orderedSections =
-          data.mode === "jv"
-            ? [
-                ...pdfSections.filter((s) => s.key === "jv-agreement-poa"),
-                ...pdfSections.filter((s) => s.key === "loa"),
-                ...pdfSections.filter((s) => s.key.startsWith("partner-")),
-              ]
-            : pdfSections;
         const active =
-          orderedSections.find((s) => s.key === activePdfKey) ?? orderedSections[0];
+          pdfSections.find((s) => s.key === activePdfKey) ?? pdfSections[0];
         return (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-8"
@@ -1449,13 +1470,11 @@ export function BidSubmissionBuilder() {
                   Bid submission package
                 </h3>
                 <p className="mt-1 text-xs text-muted sm:text-sm">
-                  {data.mode === "jv"
-                    ? "Download the JV PDFs separately. Select a section to preview it."
-                    : "Review the package below. Download it only when you are ready to check or submit it."}
+                  Download each PDF separately. Select a section to preview it.
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                {active && data.mode !== "jv" && (
+                {active && (
                   <a
                     href={active.url}
                     download={active.filename}
@@ -1477,40 +1496,37 @@ export function BidSubmissionBuilder() {
               </div>
             </div>
 
-            {data.mode === "jv" && (
-              <div className="border-b border-line bg-cream/60 px-5 py-4 sm:px-7">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Download PDFs</p>
-                <div className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-                  {orderedSections.map((section, index) => {
-                    const isActive = section.key === active?.key;
-                    const labelPrefix = section.key === "jv-agreement-poa" ? "1) " : section.key === "loa" ? "2) " : `3.${index - 1}) `;
-                    return (
-                      <div
-                        key={section.key}
-                        className={`rounded-xl border px-3 py-3 ${isActive ? "border-gold-500 bg-surface" : "border-line bg-surface/70"}`}
+            <div className="border-b border-line bg-cream/60 px-5 py-4 sm:px-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Download PDFs</p>
+              <div className="mt-3 grid max-h-64 gap-2 overflow-y-auto pr-1 sm:grid-cols-2 xl:grid-cols-3">
+                {pdfSections.map((section, index) => {
+                  const isActive = section.key === active?.key;
+                  return (
+                    <div
+                      key={section.key}
+                      className={`rounded-xl border px-3 py-3 ${isActive ? "border-gold-500 bg-surface" : "border-line bg-surface/70"}`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setActivePdfKey(section.key)}
+                        className="text-left"
                       >
-                        <button
-                          type="button"
-                          onClick={() => setActivePdfKey(section.key)}
-                          className="text-left"
-                        >
-                          <p className="text-sm font-semibold text-ink">{labelPrefix}{section.label}</p>
-                          <p className="mt-1 text-[11px] text-muted">{isActive ? "Previewing" : "Click to preview"}</p>
-                        </button>
-                        <a
-                          href={section.url}
-                          download={section.filename}
-                          className="mt-3 inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-gold-500"
-                        >
-                          <Download aria-hidden="true" className="h-3.5 w-3.5" />
-                          Download
-                        </a>
-                      </div>
-                    );
-                  })}
-                </div>
+                        <p className="text-sm font-semibold text-ink">{index + 1}. {section.label}</p>
+                        <p className="mt-1 text-[11px] text-muted">{isActive ? "Previewing" : "Click to preview"}</p>
+                      </button>
+                      <a
+                        href={section.url}
+                        download={section.filename}
+                        className="mt-3 inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-gold-500"
+                      >
+                        <Download aria-hidden="true" className="h-3.5 w-3.5" />
+                        Download
+                      </a>
+                    </div>
+                  );
+                })}
               </div>
-            )}
+            </div>
 
             {active && (
               <iframe

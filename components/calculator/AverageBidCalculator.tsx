@@ -5,9 +5,10 @@ import {
   useMemo,
   useRef,
   useState,
+  type ChangeEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import { Download, Info, Plus, RotateCcw, Trash2, X } from "lucide-react";
+import { Download, Info, Plus, RotateCcw, Trash2, Upload, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { calculateAverageBid, type BidderInput } from "@/lib/averageBid";
 import {
@@ -17,8 +18,6 @@ import {
 import { cn } from "@/lib/utils";
 
 type Row = BidderInput & { id: number };
-
-const MAX_BIDDERS = 50;
 
 const inputClass =
   "w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20";
@@ -119,10 +118,13 @@ export function AverageBidCalculator() {
   const [viewingPdf, setViewingPdf] = useState(false);
   const [pdfView, setPdfView] = useState<AverageBidPdfView | null>(null);
   const [pdfError, setPdfError] = useState("");
+  const [uploadError, setUploadError] = useState("");
+  const [uploading, setUploading] = useState(false);
   const nextId = useRef(6);
   const dialogRef = useRef<HTMLDivElement>(null);
   const closePdfButtonRef = useRef<HTMLButtonElement>(null);
   const pdfTriggerRef = useRef<HTMLButtonElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const decimalsNumber = 2;
   const result = useMemo(
@@ -189,7 +191,6 @@ export function AverageBidCalculator() {
   }
 
   function addRow() {
-    if (rows.length >= MAX_BIDDERS) return;
     setRows((current) => [
       ...current,
       { id: nextId.current++, name: "", amount: "" },
@@ -203,6 +204,7 @@ export function AverageBidCalculator() {
   function clearBids() {
     setRows(makeRows(5));
     nextId.current = 6;
+    setUploadError("");
   }
 
   function loadExample() {
@@ -211,6 +213,188 @@ export function AverageBidCalculator() {
     setEstimate("10000000");
     setRows(sampleBidders.map((bidder, index) => ({ ...bidder, id: index + 1 })));
     nextId.current = sampleBidders.length + 1;
+    setUploadError("");
+  }
+
+  function normalizeAmount(value: unknown): string {
+    if (value === null || value === undefined) return "";
+    if (typeof value === "number") return Number.isFinite(value) && value > 0 ? String(value) : "";
+    const raw = String(value).trim();
+    if (!raw) return "";
+    const cleaned = raw
+      .replace(/NPR|Rs\.?|रु\.?/gi, "")
+      .replace(/,/g, "")
+      .replace(/\s+/g, "")
+      .trim();
+    if (!cleaned) return "";
+    const n = Number(cleaned);
+    return Number.isFinite(n) && n > 0 ? String(n) : "";
+  }
+
+  async function handleUploadFile(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+
+    setUploading(true);
+    setUploadError("");
+    try {
+      const XLSX = await import("xlsx");
+      const buffer = await file.arrayBuffer();
+      const workbook = XLSX.read(buffer, { type: "array" });
+      const sheetName = workbook.SheetNames[0];
+      if (!sheetName) throw new Error("No sheet found.");
+      const sheet = workbook.Sheets[sheetName];
+      const matrix = XLSX.utils.sheet_to_json<unknown[]>(sheet, {
+        header: 1,
+        raw: true,
+        defval: "",
+      }) as unknown[][];
+
+      if (!matrix.length) throw new Error("The uploaded file is empty.");
+
+      const normalizeHeader = (v: unknown) =>
+        String(v ?? "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, " ")
+          .trim();
+
+      let headerRowIndex = -1;
+      let nameCol = -1;
+      let amountCol = -1;
+
+      for (let i = 0; i < Math.min(matrix.length, 15); i++) {
+        const row = matrix[i] ?? [];
+        const cells = row.map(normalizeHeader);
+        const n = cells.findIndex((c) =>
+          ["bidder", "bidder name", "name", "firm", "company", "contractor", "supplier", "party", "bidder s name"].some(
+            (k) => c === k || c.includes(k),
+          ),
+        );
+        const a = cells.findIndex((c) =>
+          ["amount", "bid amount", "bid price", "quoted amount", "rate", "price", "total", "bid", "quoted", "npr"].some(
+            (k) => c === k || c.includes(k),
+          ),
+        );
+        if (n !== -1 && a !== -1 && n !== a) {
+          headerRowIndex = i;
+          nameCol = n;
+          amountCol = a;
+          break;
+        }
+      }
+
+      const dataRows = (headerRowIndex >= 0 ? matrix.slice(headerRowIndex + 1) : matrix).filter(
+        (row) => Array.isArray(row) && row.some((cell) => String(cell ?? "").trim() !== ""),
+      );
+
+      if (headerRowIndex === -1) {
+        // Fallback: detect name (text) and amount (numeric) columns from data
+        const maxCols = Math.max(0, ...dataRows.slice(0, 30).map((r) => r.length));
+        let bestName = -1;
+        let bestAmount = -1;
+        let bestAmountScore = -1;
+        for (let c = 0; c < maxCols; c++) {
+          let numericCount = 0;
+          let textCount = 0;
+          let numericMagnitude = 0;
+          for (const row of dataRows.slice(0, 30)) {
+            const v = row[c];
+            if (v === null || v === undefined || String(v).trim() === "") continue;
+            const amt = normalizeAmount(v);
+            const asNum = typeof v === "number" ? v : Number(String(v).replace(/,/g, ""));
+            if (amt && Number.isFinite(asNum)) {
+              numericCount++;
+              numericMagnitude += Math.abs(asNum);
+            } else if (String(v).trim()) {
+              textCount++;
+            }
+          }
+          const score = numericCount + (numericMagnitude > 100000 ? 2 : 0); // prefer bid-amount-like columns over SN
+          if (numericCount > 0 && score > bestAmountScore) {
+            bestAmountScore = score;
+            bestAmount = c;
+          }
+          if (textCount > 0 && bestName === -1 && c !== bestAmount) {
+            bestName = c;
+          }
+        }
+        if (bestName === -1) {
+          for (let c = 0; c < maxCols; c++) {
+            if (c !== bestAmount) {
+              bestName = c;
+              break;
+            }
+          }
+        }
+        if (bestName === -1 || bestAmount === -1 || bestName === bestAmount) {
+          nameCol = 0;
+          amountCol = 1;
+        } else {
+          nameCol = bestName;
+          amountCol = bestAmount;
+        }
+      }
+
+      const parsed: BidderInput[] = [];
+      for (const row of dataRows) {
+        const name = String(row[nameCol] ?? "").trim();
+        const amount = normalizeAmount(row[amountCol]);
+        if (!name && !amount) continue;
+        // skip likely total/summary rows
+        if (/^(total|sum|grand total|average|mean)$/i.test(name)) continue;
+        parsed.push({ name, amount });
+      }
+
+      if (parsed.length === 0) {
+        throw new Error("No bidder rows found. Use columns like Bidder Name and Bid Amount.");
+      }
+
+      const mappedRows: Row[] = parsed.map((bidder, index) => ({
+        id: index + 1,
+        name: bidder.name,
+        amount: bidder.amount,
+      }));
+
+      // If sheet has obvious project metadata labels, try to pick them.
+      const flatTextRows = matrix.slice(0, 15).map((r) => (r ?? []).map((c) => String(c ?? "").trim()));
+      const findMeta = (keys: string[]) => {
+        for (const r of flatTextRows) {
+          for (let i = 0; i < r.length; i++) {
+            const cell = normalizeHeader(r[i]);
+            if (keys.some((k) => cell === k || cell.includes(k))) {
+              const val = r.slice(i + 1).find((x) => String(x).trim() !== "");
+              if (val) return String(val).trim();
+            }
+          }
+        }
+        return "";
+      };
+      const detectedProject = findMeta(["project name", "name of project", "project", "package name"]);
+      const detectedTender = findMeta(["tender no", "ifb", "contract no", "contract id", "bid no"]);
+      const detectedOffice = findMeta(["office name", "office", "procuring entity", "public entity"]);
+      const detectedEstimate = findMeta(["engineer estimate", "estimated amount", "estimate", "engineers estimate"]);
+
+      if (detectedProject && !projectName.trim()) setProjectName(detectedProject);
+      if (detectedTender && !tenderNo.trim()) setTenderNo(detectedTender);
+      if (detectedOffice && !officeName.trim()) setOfficeName(detectedOffice);
+      if (detectedEstimate && !estimate.trim()) {
+        const est = normalizeAmount(detectedEstimate);
+        if (est) setEstimate(est);
+      }
+
+      setRows(mappedRows);
+      nextId.current = mappedRows.length + 1;
+    } catch (error) {
+      console.error("Failed to parse uploaded file", error);
+      setUploadError(
+        error instanceof Error && error.message
+          ? error.message
+          : "Could not read the file. Please upload a valid Excel/CSV file.",
+      );
+    } finally {
+      setUploading(false);
+    }
   }
 
   async function handleViewPdf(event: ReactMouseEvent<HTMLButtonElement>) {
@@ -311,6 +495,23 @@ export function AverageBidCalculator() {
               <RotateCcw aria-hidden="true" className="h-4 w-4" />
               Load workbook example
             </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".xlsx,.xls,.csv"
+              onChange={handleUploadFile}
+              className="hidden"
+              aria-label="Upload Excel or CSV file"
+            />
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={uploading}
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-gold-500 disabled:opacity-60"
+            >
+              <Upload aria-hidden="true" className="h-4 w-4" />
+              {uploading ? "Reading file..." : "Upload Excel / CSV"}
+            </button>
             <button
               type="button"
               onClick={clearBids}
@@ -319,6 +520,14 @@ export function AverageBidCalculator() {
               Clear bids
             </button>
           </div>
+          {uploadError && (
+            <p className="mt-3 text-sm text-red-700" role="alert">
+              {uploadError}
+            </p>
+          )}
+          <p className="mt-3 text-xs text-muted">
+            Excel/CSV upload: the file should contain bidder name and bid amount columns (header names like “Bidder Name” and “Bid Amount” are detected automatically).
+          </p>
         </section>
 
         <section className="mt-10 rounded-2xl border border-line bg-surface p-6 shadow-soft sm:p-8">
@@ -328,7 +537,7 @@ export function AverageBidCalculator() {
                 Bidder entries
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                Enter up to {MAX_BIDDERS} bidders. A bid more than 30% below the
+                Enter bidders manually or upload an Excel/CSV file. A bid more than 30% below the
                 engineer&apos;s estimate, or above the estimate, is marked
                 &quot;No&quot; automatically and is excluded from the average and winner
                 selection.
@@ -337,8 +546,7 @@ export function AverageBidCalculator() {
             <button
               type="button"
               onClick={addRow}
-              disabled={rows.length >= MAX_BIDDERS}
-              className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-800 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-full bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy-800"
             >
               <Plus aria-hidden="true" className="h-4 w-4" />
               Add bidder

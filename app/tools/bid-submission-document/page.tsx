@@ -12,7 +12,7 @@ import { faqSchema } from "@/lib/schema";
 export const metadata: Metadata = createMetadata({
   title: "Bid Submission Document | Public Procurement Nepal",
   description:
-    "Prepare a Single Stage Single Envelope (1S1E) bid submission package for single firms or JV. Generate Letter of Bid, JV documents, Power of Attorney, Declaration and ELI-3. Your draft stays in your browser.",
+    "Prepare a Single Stage Single Envelope (1S1E) bid submission package for single firms or JV. Generate Letter of Bid, JV documents, Power of Attorney, Declaration and ELI-1, ELI-2 and ELI-3 forms. Your draft stays in your browser.",
   path: "/tools/bid-submission-document",
 });
 
@@ -20,12 +20,12 @@ const builderFaqs = [
   {
     question: "Which documents does the Bid Submission Document tool prepare?",
     answer:
-      "For a single firm it prepares the Single Stage Single Envelope (1S1E) set: Letter of Bid, Power of Attorney, Declaration by the Bidder, and Form ELI-3 for running contracts. For a JV it prepares the JV Letter of Bid, JV Agreement, JV Power of Attorney, and separate Power of Attorney, Declaration and ELI-3 for each partner.",
+      "For a single firm it prepares the Single Stage Single Envelope (1S1E) set: Letter of Bid, Power of Attorney, Declaration by the Bidder, Form ELI-1 and Form ELI-3 for running contracts. For a JV the PDFs are grouped as Letter of Bid; JV Agreement and JV POA; Lead Partner Document; Sub Partner Document; and ELI Forms containing ELI-1, a single-page ELI-2 sheet and ELI-3 for each partner.",
   },
   {
     question: "Can I use it for a Joint Venture (JV)?",
     answer:
-      "Yes. Select JV, enter the JV details and authorized representative, then add each partner's company details, board members and running contracts. The PDF will include the JV documents and separate company forms for each partner.",
+      "Yes. Select JV, enter the JV details and authorized representative, then add each partner's company details, board members and running contracts. Downloads are grouped into the JV agreement/POA PDF, one document per partner, and a combined ELI Forms PDF.",
   },
   {
     question: "Does the tool use my document format?",
@@ -65,9 +65,9 @@ const beforeYouStart = [
     icon: CheckCircle2,
     items: [
       "Letter of Bid with declarations (a) to (r)",
-      "JV Agreement and JV Power of Attorney (JV mode)",
-      "Power of Attorney and Declaration for each firm",
-      "Form ELI-3 for each firm",
+      "JV Agreement and JV POA in one PDF (JV mode)",
+      "One Lead/Sub/Third Partner Document per firm (JV mode)",
+      "Combined ELI Forms PDF: ELI-1, ELI-2 and ELI-3",
     ],
   },
   {

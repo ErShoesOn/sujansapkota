@@ -34,6 +34,9 @@ export type JVPartner = {
   address: string;
   registrationNo: string;
   panNo: string;
+  country: string;
+  constitutionYear: string;
+  fax: string;
   phone: string;
   email: string;
   participationPercent: string;
@@ -57,6 +60,9 @@ export type BidSubmissionData = {
   bidderAddress: string;
   registrationNo: string;
   panNo: string;
+  bidderCountry: string;
+  bidderConstitutionYear: string;
+  bidderFax: string;
   bidderPhone: string;
   bidderEmail: string;
   signatoryName: string;
@@ -116,6 +122,9 @@ export const emptyBidSubmission: BidSubmissionData = {
   bidderAddress: "",
   registrationNo: "",
   panNo: "",
+  bidderCountry: "Nepal",
+  bidderConstitutionYear: "",
+  bidderFax: "",
   bidderPhone: "",
   bidderEmail: "",
   signatoryName: "",
@@ -150,7 +159,6 @@ export const coreBidFields: Array<keyof BidSubmissionData> = [
   "procuringEntity",
   "contractName",
   "ifbNo",
-  "contractorRepresentative",
   "bidderName",
   "bidderAddress",
   "signatoryName",
@@ -202,6 +210,9 @@ export function createJVPartner(label = ""): JVPartner {
     address: "",
     registrationNo: "",
     panNo: "",
+    country: "Nepal",
+    constitutionYear: "",
+    fax: "",
     phone: "",
     email: "",
     participationPercent: "",
@@ -278,6 +289,9 @@ function normalizePartner(raw: unknown, index: number): JVPartner {
     address: source.address || "",
     registrationNo: source.registrationNo || "",
     panNo: source.panNo || "",
+    country: source.country || "Nepal",
+    constitutionYear: source.constitutionYear || "",
+    fax: source.fax || "",
     phone: source.phone || "",
     email: source.email || "",
     participationPercent: source.participationPercent || "",
@@ -353,6 +367,9 @@ export function normalizeBidSubmission(
       source.jvRepresentativeDesignation?.trim() || "JV Representative",
     jvRepresentativePartnerId,
     boardMembers: normalizeBoardMembers(source),
+    bidderCountry: source.bidderCountry || "Nepal",
+    bidderConstitutionYear: source.bidderConstitutionYear || "",
+    bidderFax: source.bidderFax || "",
     bidPriceMode: source.bidPriceMode === "amount" ? "amount" : "boq",
     litigationStatus: source.litigationStatus === "pending" ? "pending" : "none",
     runningContractsStatus:
@@ -377,7 +394,7 @@ function missingPartnerFields(partner: JVPartner, index: number) {
   if (!hasText(partner.companyName)) missing.push(`${prefix} company name`);
   if (!hasText(partner.address)) missing.push(`${prefix} address`);
   if (!hasText(partner.participationPercent)) missing.push(`${prefix} participation %`);
-  if (!hasText(partner.signatoryName)) missing.push(`${prefix} signatory name`);
+  if (!hasText(partner.signatoryName)) missing.push(`${prefix} POA holder`);
   if (!hasText(partner.signatoryDesignation)) missing.push(`${prefix} signatory designation`);
   const primaryBoardMember = partner.boardMembers[0];
   if (!primaryBoardMember || !hasText(primaryBoardMember.name)) {
@@ -435,10 +452,9 @@ export function missingBidFields(data: BidSubmissionData) {
     procuringEntity: "Procuring entity",
     contractName: "Contract name",
     ifbNo: "IFB number",
-    contractorRepresentative: "Contractor's representative",
     bidderName: "Bidder name",
     bidderAddress: "Bidder address",
-    signatoryName: "Authorized signatory",
+    signatoryName: "POA holder",
     signatoryDesignation: "Signatory designation",
   };
 

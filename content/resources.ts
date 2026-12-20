@@ -34,6 +34,26 @@ export const resources: Resource[] = [
     href: "/downloads/public-procurement-regulation-2064.pdf",
   },
   {
+    slug: "standard-bidding-document-1s1e-works",
+    title: "Standard Bidding Document for 1S1E Works",
+    description:
+      "PDF reference copy of the Standard Bidding Document for works using the Single Stage Single Envelope (1S1E) system, revised December 2026.",
+    intendedUse: "Use as a reference when preparing or reviewing 1S1E works bidding documents.",
+    fileType: "PDF (.pdf)",
+    fileName: "standard-bidding-document-1s1e-works.pdf",
+    href: "/downloads/standard-bidding-document-1s1e-works.pdf",
+  },
+  {
+    slug: "standard-bidding-document-1s2e-works",
+    title: "Standard Bidding Document for 1S2E Works",
+    description:
+      "PDF reference copy of the Standard Bidding Document for works using the Single Stage Two Envelope (1S2E) system.",
+    intendedUse: "Use as a reference when preparing or reviewing 1S2E works bidding documents.",
+    fileType: "PDF (.pdf)",
+    fileName: "standard-bidding-document-1s2e-works.pdf",
+    href: "/downloads/standard-bidding-document-1s2e-works.pdf",
+  },
+  {
     slug: "representative-authorisation",
     title: "Representative Authorisation",
     description:
