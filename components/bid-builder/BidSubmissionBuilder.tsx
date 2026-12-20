@@ -777,38 +777,41 @@ export function BidSubmissionBuilder() {
                     {data.mode !== "jv" ? (
                       <>
                         <div className="grid gap-5 sm:grid-cols-2">
+                          <Field label="Employer SSF No." hint="Mandatory for eligibility. Printed in Form ELI-1.">
+                            <input type="text" value={data.bidderEmployerSsfNo} onChange={(event) => update("bidderEmployerSsfNo", event.target.value)} placeholder="SSF number" className={inputClass} />
+                          </Field>
                           <Field label="Bidder / firm name">
                             <input type="text" value={data.bidderName} onChange={(event) => update("bidderName", event.target.value)} placeholder="e.g. ABC Construction Pvt. Ltd." className={inputClass} />
                           </Field>
+                        </div>
+                        <div className="grid gap-5 sm:grid-cols-2">
                           <Field label="Registration number">
                             <input type="text" value={data.registrationNo} onChange={(event) => update("registrationNo", event.target.value)} placeholder="Company registration no." className={inputClass} />
                           </Field>
-                        </div>
-                        <div className="grid gap-5 sm:grid-cols-2">
                           <Field label="Address">
                             <input type="text" value={data.bidderAddress} onChange={(event) => update("bidderAddress", event.target.value)} placeholder="Company address" className={inputClass} />
                           </Field>
+                        </div>
+                        <div className="grid gap-5 sm:grid-cols-2">
                           <Field label="PAN/VAT number">
                             <input type="text" value={data.panNo} onChange={(event) => update("panNo", event.target.value)} placeholder="PAN/VAT number" className={inputClass} />
                           </Field>
-                        </div>
-                        <div className="grid gap-5 sm:grid-cols-2">
                           <Field label="Phone">
                             <input type="text" value={data.bidderPhone} onChange={(event) => update("bidderPhone", event.target.value)} placeholder="+977 ..." className={inputClass} />
                           </Field>
+                        </div>
+                        <div className="grid gap-5 sm:grid-cols-2">
                           <Field label="Email">
                             <input type="email" value={data.bidderEmail} onChange={(event) => update("bidderEmail", event.target.value)} placeholder="company@email.com" className={inputClass} />
                           </Field>
-                        </div>
-                        <div className="grid gap-5 sm:grid-cols-2">
                           <Field label="Country of constitution" hint="Used in Form ELI-1.">
                             <input type="text" value={data.bidderCountry} onChange={(event) => update("bidderCountry", event.target.value)} placeholder="Nepal" className={inputClass} />
                           </Field>
+                        </div>
+                        <div className="grid gap-5 sm:grid-cols-2">
                           <Field label="Year of constitution" hint="Used in Form ELI-1.">
                             <input type="text" value={data.bidderConstitutionYear} onChange={(event) => update("bidderConstitutionYear", event.target.value)} placeholder="e.g. 2019" className={inputClass} />
                           </Field>
-                        </div>
-                        <div className="grid gap-5 sm:grid-cols-2">
                           <Field label="Fax (optional)" hint="Printed in the authorized representative block.">
                             <input type="text" value={data.bidderFax} onChange={(event) => update("bidderFax", event.target.value)} placeholder="Fax number" className={inputClass} />
                           </Field>
@@ -856,6 +859,7 @@ export function BidSubmissionBuilder() {
                               {data.partners.length > 2 && <button type="button" onClick={() => removePartner(partner.id)} className="text-xs font-semibold text-muted transition-colors hover:text-ink">Remove partner</button>}
                             </div>
                             <div className="grid gap-4 sm:grid-cols-2">
+                              <Field label="Employer SSF No." hint="Mandatory for eligibility. Used in ELI-1 and ELI-2."><input type="text" value={partner.employerSsfNo} onChange={(e) => updatePartner(partner.id, "employerSsfNo", e.target.value)} placeholder="SSF number" className={inputClass} /></Field>
                               <Field label="Company name"><input type="text" value={partner.companyName} onChange={(e) => updatePartner(partner.id, "companyName", e.target.value)} className={inputClass} /></Field>
                               <Field label="Short name" hint="Used in JV name."><input type="text" value={partner.shortName} onChange={(e) => updatePartner(partner.id, "shortName", e.target.value)} placeholder="e.g. Baral" className={inputClass} /></Field>
                               <Field label="Address"><input type="text" value={partner.address} onChange={(e) => updatePartner(partner.id, "address", e.target.value)} className={inputClass} /></Field>

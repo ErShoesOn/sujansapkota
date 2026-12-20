@@ -37,6 +37,7 @@ export type JVPartner = {
   country: string;
   constitutionYear: string;
   fax: string;
+  employerSsfNo: string;
   phone: string;
   email: string;
   participationPercent: string;
@@ -63,6 +64,7 @@ export type BidSubmissionData = {
   bidderCountry: string;
   bidderConstitutionYear: string;
   bidderFax: string;
+  bidderEmployerSsfNo: string;
   bidderPhone: string;
   bidderEmail: string;
   signatoryName: string;
@@ -125,6 +127,7 @@ export const emptyBidSubmission: BidSubmissionData = {
   bidderCountry: "Nepal",
   bidderConstitutionYear: "",
   bidderFax: "",
+  bidderEmployerSsfNo: "",
   bidderPhone: "",
   bidderEmail: "",
   signatoryName: "",
@@ -213,6 +216,7 @@ export function createJVPartner(label = ""): JVPartner {
     country: "Nepal",
     constitutionYear: "",
     fax: "",
+    employerSsfNo: "",
     phone: "",
     email: "",
     participationPercent: "",
@@ -292,6 +296,7 @@ function normalizePartner(raw: unknown, index: number): JVPartner {
     country: source.country || "Nepal",
     constitutionYear: source.constitutionYear || "",
     fax: source.fax || "",
+    employerSsfNo: source.employerSsfNo || "",
     phone: source.phone || "",
     email: source.email || "",
     participationPercent: source.participationPercent || "",
@@ -370,6 +375,7 @@ export function normalizeBidSubmission(
     bidderCountry: source.bidderCountry || "Nepal",
     bidderConstitutionYear: source.bidderConstitutionYear || "",
     bidderFax: source.bidderFax || "",
+    bidderEmployerSsfNo: source.bidderEmployerSsfNo || "",
     bidPriceMode: source.bidPriceMode === "amount" ? "amount" : "boq",
     litigationStatus: source.litigationStatus === "pending" ? "pending" : "none",
     runningContractsStatus:

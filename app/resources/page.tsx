@@ -12,7 +12,7 @@ import { faqSchema, itemListSchema } from "@/lib/schema";
 export const metadata: Metadata = createMetadata({
   title: "Downloadable Procurement Resources and Checklists | Nepal",
   description:
-    "View reference PDFs for public procurement in Nepal, including the Public Procurement Act and Regulation, Standard Bidding Documents for 1S1E and 1S2E works, technical and price bid letter formats, joint venture documents and representative authorisation.",
+    "View reference PDFs for public procurement in Nepal, including the Public Procurement Act and Regulation, Standard Bidding Documents for 1S1E and 1S2E works, and representative authorisation.",
   path: "/resources",
 });
 
@@ -59,7 +59,7 @@ export default function ResourcesPage() {
       <PageHeader
         eyebrow="Resources"
         title="Downloadable procurement resources"
-        description="Reference documents to help contractors understand public procurement rules, Standard Bidding Documents for 1S1E and 1S2E works, technical and price bid letters, joint venture documents and representative authorisation."
+        description="Reference documents to help contractors understand public procurement rules, Standard Bidding Documents for 1S1E and 1S2E works, and representative authorisation."
         breadcrumbs={[{ name: "Resources", path: "/resources" }]}
       />
 

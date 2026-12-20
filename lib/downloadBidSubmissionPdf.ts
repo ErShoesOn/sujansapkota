@@ -417,6 +417,7 @@ async function createBidSubmissionPdfBlob(
     constitutionYear: string;
     address: string;
     representative: string;
+    employerSsfNo: string;
   }) {
     newPage();
     let cursor = drawLetterhead(options.letterhead);
@@ -444,6 +445,10 @@ async function createBidSubmissionPdfBlob(
       [
         "Bidder's authorized representative (name, address, telephone numbers, fax numbers, e-mail address)",
         options.representative,
+      ],
+      [
+        "Employer SSF No.: (mandatory for Eligibility)",
+        options.employerSsfNo,
       ],
     );
 
@@ -501,6 +506,10 @@ async function createBidSubmissionPdfBlob(
               partner.fax,
               partner.email,
             ),
+          ],
+          [
+            "Employer SSF No.: (mandatory for Eligibility)",
+            partner.employerSsfNo,
           ],
         ],
         { labelWidth: 72, fontSize: 6.8, cellPadding: 1.1 },
@@ -1019,6 +1028,7 @@ async function createBidSubmissionPdfBlob(
           data.bidderFax,
           data.bidderEmail,
         ),
+        employerSsfNo: data.bidderEmployerSsfNo,
       });
     }
 
@@ -1543,6 +1553,7 @@ async function createBidSubmissionPdfBlob(
           representativePartner?.fax || "",
           representativePartner?.email || data.jvEmail,
         ),
+        employerSsfNo: representativePartner?.employerSsfNo || "",
       });
     }
 
